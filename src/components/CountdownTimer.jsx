@@ -21,25 +21,25 @@ function getTimeLeft() {
 
 function CountUnit({ value, label, digits = 2 }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.55rem', width: '100%' }}>
       <div style={{
         fontFamily: 'var(--font-serif)',
-        fontSize: 'clamp(2.4rem,8vw,5rem)',
+        fontSize: 'clamp(1.75rem,6vw,3.6rem)',
         fontWeight: 300,
         color: '#FAF7F2',
         lineHeight: 1,
-        minWidth: 'clamp(72px,15vw,105px)',
+        width: '100%',
         textAlign: 'center',
         background: 'rgba(255,255,255,0.05)',
         border: '1px solid rgba(201,168,76,0.34)',
-        padding: '0.6rem 0.9rem',
+        padding: 'clamp(0.55rem,2vw,0.9rem) 0.3rem',
         position: 'relative',
         overflow: 'hidden',
       }}>
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(to right,transparent,rgba(201,168,76,0.55),transparent)' }} />
         {pad(value, digits)}
       </div>
-      <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(0.45rem,1.1vw,0.58rem)', letterSpacing: '0.4em', textTransform: 'uppercase', color: 'rgba(232,213,163,0.85)' }}>
+      <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(0.42rem,1.2vw,0.58rem)', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(232,213,163,0.85)' }}>
         {label}
       </span>
     </div>
@@ -167,7 +167,7 @@ export default function CountdownTimer() {
           Our Special Day
         </h2>
 
-        <div className="fade-in-up delay-1" style={{ display: 'flex', justifyContent: 'center', gap: 'clamp(0.8rem,3.5vw,2.5rem)', flexWrap: 'wrap' }}>
+        <div className="fade-in-up delay-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'clamp(0.45rem,2.2vw,1.25rem)', maxWidth: 500, margin: '0 auto' }}>
           <CountUnit value={t.days}  label="Days" digits={3} />
           <CountUnit value={t.hours} label="Hours" />
           <CountUnit value={t.mins}  label="Minutes" />

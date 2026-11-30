@@ -134,8 +134,8 @@ function PersonCard({ role, name, parentLabel, fatherName, motherName, side }) {
       borderRadius: 4,
       padding: 'clamp(1.8rem,4vw,2.6rem) clamp(1.2rem,3vw,2rem)',
       position: 'relative',
-      flex: 1,
-      minWidth: 260,
+      flex: 'none',
+      width: '100%',
       backdropFilter: 'blur(4px)',
       boxShadow: '0 8px 40px rgba(139,58,82,0.06)',
       textAlign: 'center',
@@ -263,7 +263,7 @@ export default function CoupleSection() {
         <CoupleIllustration />
         <GoldenWeddingRings />
 
-        <div style={{ display: 'flex', gap: 'clamp(1rem,3vw,2rem)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'stretch' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', alignItems: 'center', maxWidth: 480, margin: '0 auto' }}>
           <PersonCard
             role="The Groom"
             name="Muhammed Sinan"
@@ -272,11 +272,11 @@ export default function CoupleSection() {
             motherName="MRS SUMAYYA"
             side="groom"
           />
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.5rem', minWidth: 36 }}>
-            <svg viewBox="0 0 40 120" fill="none" style={{ width: 36, height: 120 }}>
-              <line x1="20" y1="0" x2="20" y2="42" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
-              <path d="M20 48 Q28 54 34 60 Q28 66 20 72 Q12 66 6 60 Q12 54 20 48Z" fill="#C9A84C" opacity="0.65" />
-              <line x1="20" y1="78" x2="20" y2="120" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.2rem 0' }} aria-hidden="true">
+            <svg viewBox="0 0 140 24" fill="none" style={{ width: 140, height: 24 }}>
+              <line x1="0" y1="12" x2="52" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
+              <path d="M70 4 Q76 9 82 12 Q76 15 70 20 Q64 15 58 12 Q64 9 70 4Z" fill="#C9A84C" opacity="0.7" />
+              <line x1="88" y1="12" x2="140" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
             </svg>
           </div>
           <PersonCard

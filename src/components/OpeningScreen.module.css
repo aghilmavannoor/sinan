@@ -25,7 +25,7 @@
   top: 1.1rem;
   right: 1.2rem;
   z-index: 550;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(201, 168, 76, 0.45);
   border-radius: 30px;
   padding: 0.45rem 0.95rem;
@@ -35,6 +35,7 @@
   text-transform: uppercase;
   color: #8B3A52;
   cursor: pointer;
+  touch-action: manipulation;
   backdrop-filter: blur(6px);
   transition: background 0.25s, box-shadow 0.25s;
 }
@@ -127,13 +128,14 @@
 
 /* Interactive 3D envelope box */
 .envelopeStage {
-  --env-w: min(88vw, 420px);
-  --env-h: min(58vw, 276px);
+  --env-w: min(86vw, 390px);
+  --env-h: min(56vw, 256px);
   position: relative;
   width: var(--env-w);
   height: var(--env-h);
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   outline: none;
   animation: floatEnvelope 5s ease-in-out infinite;
@@ -312,24 +314,13 @@
 .flapOpen {
   animation: openFlap3D 1.05s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
 }
+.flapBehind {
+  z-index: 1;
+}
 
 @keyframes openFlap3D {
-  0% {
-    transform: rotateX(0deg);
-    z-index: 5;
-  }
-  45% {
-    transform: rotateX(90deg);
-    z-index: 5;
-  }
-  46% {
-    transform: rotateX(92deg);
-    z-index: 1;
-  }
-  100% {
-    transform: rotateX(176deg);
-    z-index: 1;
-  }
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(176deg); }
 }
 
 .flapOuter {
@@ -403,7 +394,7 @@
 .revealedCardWrap {
   position: relative;
   z-index: 20;
-  width: min(92vw, 560px);
+  width: min(92vw, 480px);
   max-height: calc(100dvh - 2.4rem);
   perspective: 1400px;
   display: flex;
@@ -532,16 +523,17 @@
 
 .familyGrid {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
+  gap: 0.55rem;
   width: 100%;
-  padding: 0.6rem 0.5rem;
+  padding: 0.65rem 0.5rem;
   border-top: 1px solid rgba(201, 168, 76, 0.24);
   border-bottom: 1px solid rgba(201, 168, 76, 0.24);
 }
 .familyCol {
-  flex: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -555,13 +547,13 @@
 .familyNames {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: clamp(0.84rem, 2vw, 0.98rem);
+  font-size: clamp(0.88rem, 2.2vw, 1.02rem);
   color: #5C4049;
   line-height: 1.45;
 }
 .familyDivider {
-  width: 1px;
-  height: 36px;
+  width: 52px;
+  height: 1px;
   background: rgba(201, 168, 76, 0.35);
 }
 
@@ -594,16 +586,17 @@
 
 .exploreBtn {
   margin-top: 0.45rem;
-  padding: 0.85rem 2.1rem;
+  padding: 0.85rem 1.8rem;
   border: 1.5px solid #C9A84C;
   border-radius: 2px;
   background: linear-gradient(135deg, #8B3A52 0%, #6B2A3E 100%);
   color: #FAF7F2;
   font-family: 'Cinzel', serif;
-  font-size: clamp(0.58rem, 1.5vw, 0.72rem);
-  letter-spacing: 0.28em;
+  font-size: clamp(0.58rem, 1.5vw, 0.7rem);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 8px 28px rgba(139, 58, 82, 0.32), 0 0 20px rgba(201, 168, 76, 0.25);
   transition: transform 0.25s, box-shadow 0.25s;
 }
@@ -615,14 +608,6 @@
 @keyframes fadeSlideDown {
   from { opacity: 0; transform: translateY(-14px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 520px) {
-  .branchLeft, .branchRight, .branchTopLeft { width: 45vw; }
-  .moon { top: 4.5%; left: 5%; width: 54px; height: 54px; }
-  .familyGrid { flex-direction: column; gap: 0.55rem; }
-  .familyDivider { width: 48px; height: 1px; }
-  .exploreBtn { padding: 0.8rem 1.4rem; letter-spacing: 0.2em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

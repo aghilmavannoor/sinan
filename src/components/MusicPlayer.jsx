@@ -21,10 +21,13 @@ export default function MusicPlayer() {
     }
   }
 
-  const startAmbient = () => {
+  const startAmbient = async () => {
     const AudioCtx = window.AudioContext || window.webkitAudioContext
     if (!AudioCtx) return
     const ctx = new AudioCtx()
+    if (ctx.state === 'suspended') {
+      await ctx.resume().catch(() => {})
+    }
     ctxRef.current = ctx
 
     const playNote = () => {
@@ -71,7 +74,7 @@ export default function MusicPlayer() {
         // fallback to Web Audio below
       }
     }
-    startAmbient()
+    await startAmbient()
     setPlaying(true)
   }
 
@@ -100,6 +103,7 @@ export default function MusicPlayer() {
           background: playing ? 'rgba(201,168,76,0.94)' : 'rgba(250,247,242,0.94)',
           color: playing ? '#2E1A22' : '#9C7824',
           cursor: 'pointer',
+          touchAction: 'manipulation',
           boxShadow: playing
             ? '0 4px 18px rgba(201,168,76,0.5)'
             : '0 4px 18px rgba(139,58,82,0.14)',

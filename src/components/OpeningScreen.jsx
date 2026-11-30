@@ -37,6 +37,7 @@ function CardCornerFloral() {
 export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
   // Stages: 'closed' -> 'unsealing' -> 'opening' -> 'revealed'
   const [stage, setStage] = useState('closed')
+  const [flapBehind, setFlapBehind] = useState(false)
   const timersRef = useRef([])
 
   useEffect(() => {
@@ -54,11 +55,15 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
       setStage('opening')
     }, 480)
 
+    const tFlap = setTimeout(() => {
+      setFlapBehind(true)
+    }, 930)
+
     const t2 = setTimeout(() => {
       setStage('revealed')
     }, 2150)
 
-    timersRef.current.push(t1, t2)
+    timersRef.current.push(t1, tFlap, t2)
   }
 
   const handleSkip = (e) => {
@@ -231,7 +236,7 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
               </div>
 
               {/* Layer 4: 3D Rotating Top Flap */}
-              <div className={`${styles.envelopeFlapWrapper} ${stage === 'opening' ? styles.flapOpen : ''}`}>
+              <div className={`${styles.envelopeFlapWrapper} ${stage === 'opening' ? styles.flapOpen : ''} ${flapBehind ? styles.flapBehind : ''}`}>
                 <div className={styles.flapOuter}>
                   <svg className={styles.flapPiping} viewBox="0 0 420 160" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M2 2 L210 156 L418 2" stroke="rgba(201,168,76,0.52)" strokeWidth="1.3" fill="none" />

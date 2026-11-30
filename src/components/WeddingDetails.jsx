@@ -2,11 +2,11 @@ import MoonDivider from './MoonDivider'
 
 function InfoItem({ label, value }) {
   return (
-    <div style={{ padding:'1rem 0.5rem', borderTop:'1px solid rgba(201,168,76,0.22)', textAlign:'center' }}>
-      <span style={{ display:'block', fontFamily:'var(--font-display)', fontSize:'clamp(0.48rem,1.1vw,0.6rem)', letterSpacing:'0.4em', textTransform:'uppercase', color:'var(--gold)', marginBottom:'0.4rem' }}>
+    <div style={{ padding: '0.9rem 0.25rem', borderTop: '1px solid rgba(201,168,76,0.22)', textAlign: 'center' }}>
+      <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontSize: 'clamp(0.45rem,1.1vw,0.58rem)', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '0.35rem' }}>
         {label}
       </span>
-      <span style={{ fontFamily:'var(--font-serif)', fontStyle:'italic', fontSize:'clamp(0.95rem,2vw,1.15rem)', color:'var(--text-mid)', lineHeight:1.5 }}>
+      <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(0.8rem,2vw,1.1rem)', color: 'var(--text-mid)', lineHeight: 1.45 }}>
         {value}
       </span>
     </div>
@@ -119,8 +119,8 @@ export default function WeddingDetails() {
             </div>
           </div>
 
-          {/* Info grid */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(145px,1fr))', gap:'0.5rem', marginTop:'0.5rem' }}>
+          {/* Info grid — always 3 clean columns on both phone & system */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.4rem', marginTop: '0.5rem' }}>
             <InfoItem label="Day"   value="Saturday"/>
             <InfoItem label="Date"  value="05 December 2026"/>
             <InfoItem label="Time"  value="At 01:00 PM (IST)"/>
