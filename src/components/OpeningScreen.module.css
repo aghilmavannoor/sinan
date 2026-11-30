@@ -1,0 +1,638 @@
+/* OpeningScreen.module.css — 3D Luxury Envelope & Card Reveal */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(ellipse at 50% 35%, #FFF9F5 0%, #FAF7F2 56%, #F1E5DD 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1rem;
+  transition: opacity 0.9s ease, transform 0.95s ease;
+}
+.screen.exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Skip button */
+.skipBtn {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.2rem;
+  z-index: 550;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  border-radius: 30px;
+  padding: 0.45rem 0.95rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8B3A52;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.skipBtn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.25);
+}
+
+/* Star field */
+.starField {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Crescent moon */
+.moon {
+  position: absolute;
+  top: 5.5%;
+  left: 10%;
+  width: clamp(64px, 9vw, 104px);
+  height: clamp(64px, 9vw, 104px);
+  animation: moonFloat 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-12px) rotate(4deg); }
+}
+
+/* Branches */
+.branch {
+  position: absolute;
+  pointer-events: none;
+  width: clamp(190px, 28vw, 370px);
+  height: auto;
+}
+.branchTopLeft { top: -12px; left: -12px; width: clamp(160px, 23vw, 310px); }
+.branchLeft    { bottom: -20px; left: -20px; }
+.branchRight   { bottom: -20px; right: -20px; transform: scaleX(-1); }
+
+/* ========================================================
+   SCENE 1 & 2: ENVELOPE STAGE
+======================================================== */
+.envelopeScene {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sceneOpening {
+  transform: translateY(48px);
+}
+
+.awaitText {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 3.6vw, 1.85rem);
+  color: #6B4D56;
+  letter-spacing: 0.06em;
+  text-align: center;
+  animation: fadeSlideDown 0.9s ease 0.1s both;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tapPrompt {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.62rem, 1.8vw, 0.78rem);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: #9C7824;
+  animation: fadeSlideDown 0.9s ease 0.35s both, pulseText 2.4s ease-in-out 1.2s infinite;
+  transition: opacity 0.35s ease;
+}
+.textFadeOut {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@keyframes pulseText {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Interactive 3D envelope box */
+.envelopeStage {
+  --env-w: min(88vw, 420px);
+  --env-h: min(58vw, 276px);
+  position: relative;
+  width: var(--env-w);
+  height: var(--env-h);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  animation: floatEnvelope 5s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+.envelopeStage:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+.envelopeStage:focus-visible {
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.55);
+  border-radius: 10px;
+}
+.stageUnsealing,
+.stageOpening {
+  animation: none;
+  cursor: default;
+}
+
+@keyframes floatEnvelope {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.envelopeGlow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 24px;
+  background: radial-gradient(circle, rgba(242, 196, 206, 0.42) 0%, rgba(201, 168, 76, 0.16) 45%, transparent 72%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelopeBody {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+  z-index: 1;
+}
+
+/* Layer 1: Back inner wall */
+.envelopeBack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #FBF2EE 0%, #F4DCE2 55%, #ECC4CF 100%);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  box-shadow:
+    0 24px 60px rgba(139, 58, 82, 0.2),
+    0 6px 20px rgba(201, 168, 76, 0.15);
+}
+.innerLiningBorder {
+  position: absolute;
+  inset: 9px;
+  border-radius: 5px;
+  border: 1px dashed rgba(201, 168, 76, 0.32);
+}
+
+/* Layer 2: Sliding Ivory Card inside pocket */
+.cardSliding {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  height: calc(var(--env-h) - 24px);
+  z-index: 2;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF5EC 100%);
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  box-shadow: 0 -6px 24px rgba(139, 58, 82, 0.14);
+  padding: 12px;
+  transform: translateY(0);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+.cardRise {
+  transform: translateY(-68%);
+}
+.cardPeekBorder {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 14px;
+  gap: 6px;
+  text-align: center;
+}
+.cardPeekAr {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1rem, 3vw, 1.45rem);
+  color: #B89235;
+}
+.cardPeekSub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.45rem, 1.2vw, 0.58rem);
+  letter-spacing: 0.28em;
+  color: #8E6A75;
+}
+.cardPeekNames {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+  color: #8B3A52;
+}
+
+/* Layer 3: Front Pocket Triangles */
+.envelopePocketFront {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pocketLeft {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 52% 53%, 0 100%);
+  background: linear-gradient(135deg, #F9DCE3 0%, #F1C3CF 100%);
+}
+.pocketRight {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 48% 53%, 100% 100%);
+  background: linear-gradient(225deg, #F7D4DD 0%, #EDBCC9 100%);
+}
+.pocketBottom {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  background: linear-gradient(180deg, #FBE4EA 0%, #F1C3CF 100%);
+}
+.pocketSeams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Embossed Monogram on front pocket */
+.monogramWrap {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  padding: 0.28rem 1rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.45);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.45);
+}
+.monogramText {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  letter-spacing: 0.34em;
+  color: #8B3A52;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Layer 4: 3D Top Flap */
+.envelopeFlapWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 5;
+  transform: rotateX(0deg);
+  pointer-events: none;
+}
+.flapOpen {
+  animation: openFlap3D 1.05s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes openFlap3D {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+  45% {
+    transform: rotateX(90deg);
+    z-index: 5;
+  }
+  46% {
+    transform: rotateX(92deg);
+    z-index: 1;
+  }
+  100% {
+    transform: rotateX(176deg);
+    z-index: 1;
+  }
+}
+
+.flapOuter {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #FCEAF0 0%, #F3C7D3 72%, #EBB5C4 100%);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.flapPiping {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flapInner {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #FDF6EE 0%, #F4E6D6 100%);
+}
+
+/* Layer 5: Golden Floral Wax Seal */
+.waxSeal {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: clamp(64px, 16vw, 84px);
+  height: clamp(64px, 16vw, 84px);
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  filter: drop-shadow(0 6px 14px rgba(107, 42, 62, 0.32));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.waxSealSvg {
+  width: 100%;
+  height: 100%;
+}
+.sealCrackLines {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.sealCracking {
+  animation: crackSeal 0.48s ease forwards;
+}
+.sealCracking .sealCrackLines {
+  opacity: 1;
+}
+.sealGone {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.65);
+  pointer-events: none;
+}
+
+@keyframes crackSeal {
+  0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  30%  { transform: translate(-50%, -50%) scale(1.12) rotate(-4deg); opacity: 1; }
+  65%  { transform: translate(-50%, -50%) scale(1.06) rotate(3deg); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(0.75) rotate(0deg); opacity: 0; }
+}
+
+/* ========================================================
+   SCENE 3 & 4: UNFOLDED INVITATION CARD REVEAL
+======================================================== */
+.revealedCardWrap {
+  position: relative;
+  z-index: 20;
+  width: min(92vw, 560px);
+  max-height: calc(100dvh - 2.4rem);
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.revealedCard {
+  position: relative;
+  width: 100%;
+  max-height: calc(100dvh - 2.4rem);
+  overflow-y: auto;
+  background: linear-gradient(170deg, #FFFDF9 0%, #FAF5EC 100%);
+  border: 1.5px solid rgba(201, 168, 76, 0.58);
+  border-radius: 6px;
+  padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.2rem);
+  box-shadow:
+    0 24px 70px rgba(139, 58, 82, 0.2),
+    0 6px 24px rgba(201, 168, 76, 0.22);
+  transform-origin: center center;
+  animation: unfoldCard 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes unfoldCard {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.78) rotateX(18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.revealedInnerBorder {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.cardCorner {
+  position: absolute;
+  width: clamp(58px, 14vw, 86px);
+  height: clamp(58px, 14vw, 86px);
+  pointer-events: none;
+}
+.cornerTL { top: 4px; left: 4px; }
+.cornerTR { top: 4px; right: 4px; transform: scaleX(-1); }
+.cornerBL { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.cornerBR { bottom: 4px; right: 4px; transform: scale(-1); }
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.55rem, 1.8vw, 0.85rem);
+}
+
+/* Sequential Reveal Items */
+.seqItem {
+  opacity: 0;
+  animation: seqFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.seq1 { animation-delay: 0.22s; }
+.seq2 { animation-delay: 0.50s; }
+.seq3 { animation-delay: 0.78s; }
+.seq4 { animation-delay: 1.06s; }
+.seq5 { animation-delay: 1.34s; }
+.seq6 { animation-delay: 1.62s; }
+
+@keyframes seqFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bismillahAr {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.45rem, 4.2vw, 2.2rem);
+  color: #B89235;
+  line-height: 1.4;
+}
+.bismillahEn {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.5rem, 1.3vw, 0.64rem);
+  letter-spacing: 0.32em;
+  color: #8E6A75;
+  margin-top: 0.15rem;
+}
+
+.ornament {
+  color: #C9A84C;
+  font-size: 0.75rem;
+  letter-spacing: 0.45em;
+  opacity: 0.8;
+}
+.together {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.52rem, 1.3vw, 0.66rem);
+  letter-spacing: 0.38em;
+  color: #7D5B66;
+  margin-top: 0.3rem;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.15rem, 6.5vw, 3.35rem);
+  color: #8B3A52;
+  line-height: 1.12;
+}
+.amp {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: #C9A84C;
+  line-height: 0.95;
+}
+
+.familyGrid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.6rem 0.5rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.24);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.24);
+}
+.familyCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.familyRole {
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.28em;
+  color: #B89235;
+}
+.familyNames {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.84rem, 2vw, 0.98rem);
+  color: #5C4049;
+  line-height: 1.45;
+}
+.familyDivider {
+  width: 1px;
+  height: 36px;
+  background: rgba(201, 168, 76, 0.35);
+}
+
+.inviteLine {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.88rem, 2.1vw, 1.05rem);
+  color: #6B4D56;
+  margin-bottom: 0.45rem;
+}
+.dateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.dateMain {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.54rem, 1.4vw, 0.68rem);
+  letter-spacing: 0.25em;
+  color: #8B3A52;
+  font-weight: 500;
+}
+.dateHijri {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  color: #B89235;
+  direction: rtl;
+}
+
+.exploreBtn {
+  margin-top: 0.45rem;
+  padding: 0.85rem 2.1rem;
+  border: 1.5px solid #C9A84C;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #8B3A52 0%, #6B2A3E 100%);
+  color: #FAF7F2;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.58rem, 1.5vw, 0.72rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(139, 58, 82, 0.32), 0 0 20px rgba(201, 168, 76, 0.25);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.exploreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(139, 58, 82, 0.42), 0 0 28px rgba(201, 168, 76, 0.42);
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+  .branchLeft, .branchRight, .branchTopLeft { width: 45vw; }
+  .moon { top: 4.5%; left: 5%; width: 54px; height: 54px; }
+  .familyGrid { flex-direction: column; gap: 0.55rem; }
+  .familyDivider { width: 48px; height: 1px; }
+  .exploreBtn { padding: 0.8rem 1.4rem; letter-spacing: 0.2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .envelopeStage,
+  .tapPrompt,
+  .revealedCard,
+  .seqItem {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
