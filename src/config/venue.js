@@ -6,7 +6,6 @@ export const VENUE = {
   line1: 'Rampoyil, Madavoor',
   city: 'Kozhikode, Kerala, India',
   mapsUrl: MAPS_LINK,
-  embedUrl: 'https://maps.google.com/maps?q=11.3555526,75.8706949&z=16&output=embed',
   calUrl:
     'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     `&text=${encodeURIComponent('Muhammed Sinan & Nasleena Nasrin Wedding')}` +

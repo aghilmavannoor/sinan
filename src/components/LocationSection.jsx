@@ -27,8 +27,7 @@ export default function LocationSection() {
             background: 'rgba(255,255,255,0.75)',
             border: '1px solid rgba(201,168,76,0.32)',
             borderRadius: 4,
-            padding: '2rem',
-            marginBottom: '1.5rem',
+            padding: '2.2rem 2rem',
             boxShadow: '0 8px 40px rgba(139,58,82,0.06)',
             backdropFilter: 'blur(4px)',
             position: 'relative',
@@ -50,7 +49,7 @@ export default function LocationSection() {
               Kozhikode, Kerala, India
             </p>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
               <a className="burg-btn" href={VENUE.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 20 20" fill="none" style={{ width: 14, height: 14 }}>
                   <path d="M10 2 C13.9 2 17 5.1 17 9 C17 14 10 19 10 19 C10 19 3 14 3 9 C3 5.1 6.1 2 10 2Z" stroke="currentColor" strokeWidth="1.5" />
@@ -58,36 +57,7 @@ export default function LocationSection() {
                 </svg>
                 Get Directions
               </a>
-              <a className="gold-btn" href={VENUE.calUrl} target="_blank" rel="noopener noreferrer" style={{ animation: 'none' }}>
-                <svg viewBox="0 0 20 20" fill="none" style={{ width: 13, height: 13 }}>
-                  <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
-                  <line x1="6" y1="2" x2="6" y2="6"   stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <line x1="14" y1="2" x2="14" y2="6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <line x1="2" y1="9" x2="18" y2="9"  stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-                Add to Calendar
-              </a>
             </div>
-          </div>
-
-          <div className="photo-frame-reveal" style={{
-            border: '1px solid rgba(201,168,76,0.32)',
-            borderRadius: 4,
-            overflow: 'hidden',
-            height: 'clamp(220px,40vw,320px)',
-            boxShadow: '0 8px 32px rgba(139,58,82,0.08)',
-            background: '#EFE6DB',
-          }}>
-            <iframe
-              title="Wedding Venue Location — Vadakkenecholi House, Rampoyil, Madavoor, Kozhikode, Kerala"
-              src={VENUE.embedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0, display: 'block' }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
 
         </div>
