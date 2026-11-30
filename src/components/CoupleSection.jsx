@@ -1,11 +1,11 @@
+import { useEffect, useRef, useState } from 'react'
 import MoonDivider from './MoonDivider'
 
 function CoupleIllustration() {
   return (
     <div
-      className="photo-frame-reveal"
       style={{
-        margin: '0 auto 2.2rem',
+        margin: '0 auto 2rem',
         maxWidth: 348,
         padding: '1.1rem 1rem 0.9rem',
         background: 'rgba(255, 255, 255, 0.72)',
@@ -13,10 +13,11 @@ function CoupleIllustration() {
         borderRadius: 8,
         boxShadow: '0 12px 40px rgba(139, 58, 82, 0.08)',
         position: 'relative',
+        overflow: 'hidden',
       }}
     >
       <div style={{ position: 'absolute', inset: 6, border: '1px solid rgba(201, 168, 76, 0.2)', borderRadius: 4, pointerEvents: 'none' }} />
-      <svg viewBox="0 0 320 230" fill="none" style={{ width: '100%', height: 'auto', margin: '0 auto' }} aria-label="Wedding couple illustration surrounded by cherry blossoms">
+      <svg viewBox="0 0 320 230" fill="none" style={{ width: '100%', height: 'auto', margin: '0 auto' }} aria-label="Groom and Bride walking from opposite sides and holding hands surrounded by cherry blossoms">
         <defs>
           <radialGradient id="archGlow" cx="50%" cy="45%" r="52%">
             <stop offset="0%" stopColor="#FFF7F2" />
@@ -39,26 +40,52 @@ function CoupleIllustration() {
           <circle key={i} cx={cx} cy={cy} r="1.8" fill="#C9A84C" opacity="0.75" />
         ))}
 
-        {/* Groom silhouette */}
-        <g transform="translate(106, 72)">
-          <circle cx="24" cy="24" r="12" fill="#8B3A52" opacity="0.88" />
-          <path d="M13 19 Q24 9 35 19 L34 22 L14 22 Z" fill="#C9A84C" opacity="0.9" />
-          <path d="M6 122 L11 45 Q13 38 24 38 Q35 38 37 45 L42 122 Z" fill="#8B3A52" opacity="0.9" />
-          <line x1="24" y1="39" x2="24" y2="92" stroke="#E8D5A3" strokeWidth="1.3" />
-          <path d="M36 48 Q48 64 52 78" stroke="#8B3A52" strokeWidth="6" strokeLinecap="round" opacity="0.88" />
+        {/* Groom entering from left side */}
+        <g className="groom-figure">
+          <g transform="translate(106, 72)">
+            <circle cx="24" cy="24" r="12" fill="#8B3A52" opacity="0.9" />
+            <path d="M13 19 Q24 9 35 19 L34 22 L14 22 Z" fill="#C9A84C" opacity="0.92" />
+            <path d="M6 122 L11 45 Q13 38 24 38 Q35 38 37 45 L42 122 Z" fill="#8B3A52" opacity="0.92" />
+            <line x1="24" y1="39" x2="24" y2="92" stroke="#E8D5A3" strokeWidth="1.3" />
+            {/* Groom inner arm reaching to hold bride's hand at center */}
+            <g className="groom-hand-arm">
+              <path d="M35 50 Q44 68 53 82" stroke="#8B3A52" strokeWidth="5.8" strokeLinecap="round" opacity="0.92" />
+              <circle cx="53" cy="82" r="3.4" fill="#A65E73" />
+            </g>
+          </g>
         </g>
 
-        {/* Bride silhouette */}
-        <g transform="translate(160, 76)">
-          <path d="M26 16 Q48 34 52 118 L34 118 Q34 56 20 28 Z" fill="#F2C4CE" opacity="0.65" />
-          <circle cx="22" cy="22" r="11" fill="#A44A64" opacity="0.88" />
-          <path d="M10 22 Q22 8 34 22 Q32 34 22 36 Q12 34 10 22 Z" fill="#D994A5" opacity="0.9" />
-          <path d="M14 14 Q22 10 30 14" stroke="#C9A84C" strokeWidth="1.5" fill="none" />
-          <path d="M10 42 Q22 36 34 42 L48 118 L-6 118 Z" fill="#E8B8C4" opacity="0.92" />
-          <path d="M10 42 Q22 36 34 42 L48 118 L-6 118 Z" stroke="#C9A84C" strokeWidth="0.9" opacity="0.65" fill="none" />
-          <circle cx="0" cy="76" r="5" fill="#F7D2DC" />
-          <circle cx="5" cy="73" r="4" fill="#C98B9B" opacity="0.8" />
-          <circle cx="-4" cy="73" r="4" fill="#9BAD9A" opacity="0.7" />
+        {/* Bride entering from right side */}
+        <g className="bride-figure">
+          <g transform="translate(166, 76)">
+            <path d="M26 16 Q48 34 52 118 L34 118 Q34 56 20 28 Z" fill="#F2C4CE" opacity="0.68" />
+            <circle cx="22" cy="22" r="11" fill="#A44A64" opacity="0.9" />
+            <path d="M10 22 Q22 8 34 22 Q32 34 22 36 Q12 34 10 22 Z" fill="#D994A5" opacity="0.92" />
+            <path d="M14 14 Q22 10 30 14" stroke="#C9A84C" strokeWidth="1.5" fill="none" />
+            <path d="M10 42 Q22 36 34 42 L48 118 L-6 118 Z" fill="#E8B8C4" opacity="0.94" />
+            <path d="M10 42 Q22 36 34 42 L48 118 L-6 118 Z" stroke="#C9A84C" strokeWidth="0.9" opacity="0.65" fill="none" />
+            {/* Bride inner arm reaching to hold groom's hand at center */}
+            <g className="bride-hand-arm">
+              <path d="M10 46 Q2 64 -5 78" stroke="#D994A5" strokeWidth="5.2" strokeLinecap="round" opacity="0.95" />
+              <circle cx="-5" cy="78" r="3.2" fill="#E6AFC0" />
+            </g>
+            {/* Outer floral bouquet */}
+            <circle cx="40" cy="76" r="4.5" fill="#F7D2DC" />
+            <circle cx="44" cy="73" r="3.6" fill="#C98B9B" opacity="0.82" />
+            <circle cx="37" cy="73" r="3.4" fill="#9BAD9A" opacity="0.72" />
+          </g>
+        </g>
+
+        {/* Clasped hands golden glow & tiny rising heart */}
+        <g className="hands-clasp-glow">
+          <circle cx="160" cy="154" r="11" fill="rgba(232, 213, 163, 0.35)" />
+          <circle cx="160" cy="154" r="4.5" fill="#F2C4CE" stroke="#C9A84C" strokeWidth="1.1" />
+          <path
+            d="M160 143 C160 143 153 138.2 153 133.5 C153 131.1 154.9 129.4 157.1 129.4 C158.5 129.4 159.6 130.2 160 131.4 C160.4 130.2 161.5 129.4 162.9 129.4 C165.1 129.4 167 131.1 167 133.5 C167 138.2 160 143 160 143 Z"
+            fill="#E8A5B5"
+            stroke="#C9A84C"
+            strokeWidth="0.9"
+          />
         </g>
 
         {/* Ground floral garland & blooming cherry blossoms */}
@@ -83,7 +110,7 @@ function CoupleIllustration() {
   )
 }
 
-/* Golden wedding rings rotating and joining together (#5) */
+/* Golden wedding rings rotating and joining together */
 function GoldenWeddingRings() {
   return (
     <div className="fade-in-up" style={{ margin: '0 auto 1.6rem', display: 'flex', justifyContent: 'center' }}>
@@ -101,21 +128,17 @@ function GoldenWeddingRings() {
           </linearGradient>
         </defs>
 
-        {/* Left wedding ring */}
         <g style={{ transformOrigin: '56px 33px', animation: 'ringJoinLeft 5.4s ease-in-out infinite' }}>
           <circle cx="56" cy="33" r="17" stroke="url(#ringGold1)" strokeWidth="4.2" fill="none" />
           <circle cx="56" cy="33" r="15.3" stroke="rgba(255,252,240,0.65)" strokeWidth="0.8" fill="none" />
         </g>
 
-        {/* Right wedding ring */}
         <g style={{ transformOrigin: '84px 33px', animation: 'ringJoinRight 5.4s ease-in-out infinite' }}>
           <circle cx="84" cy="33" r="17" stroke="url(#ringGold2)" strokeWidth="4.2" fill="none" />
           <circle cx="84" cy="33" r="15.3" stroke="rgba(255,252,240,0.65)" strokeWidth="0.8" fill="none" />
-          {/* Tiny diamond accent on bride ring */}
           <path d="M84 11 L87.5 15.5 L84 18.5 L80.5 15.5 Z" fill="#FFFDF6" stroke="#C9A84C" strokeWidth="0.9" />
         </g>
 
-        {/* Glint sparkle when rings unite */}
         <g style={{ transformOrigin: '70px 14px', animation: 'ringGlint 5.4s ease-in-out infinite' }}>
           <path d="M70 5 L72 12 L79 14 L72 16 L70 23 L68 16 L61 14 L68 12 Z" fill="#DFBF67" />
         </g>
@@ -127,8 +150,9 @@ function GoldenWeddingRings() {
 function PersonCard({ role, name, parentLabel, fatherName, motherName, side }) {
   const borderColor = side === 'groom' ? 'rgba(139,58,82,0.3)' : 'rgba(201,168,76,0.3)'
   const accentColor = side === 'groom' ? 'var(--burgundy)'    : 'var(--gold)'
+  const slideClass  = side === 'groom' ? 'couple-card-left'   : 'couple-card-right'
   return (
-    <div className="photo-frame-reveal" style={{
+    <div className={slideClass} style={{
       background: 'rgba(255,255,255,0.72)',
       border: `1px solid ${borderColor}`,
       borderRadius: 4,
@@ -223,6 +247,27 @@ function PersonCard({ role, name, parentLabel, fatherName, motherName, side }) {
 }
 
 export default function CoupleSection() {
+  const uniteRef = useRef(null)
+  const [united, setUnited] = useState(false)
+
+  useEffect(() => {
+    const el = uniteRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setUnited(true)
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          // Reset only if scrolled back up above the Couple section so re-scrolling replays the union
+          setUnited(false)
+        }
+      },
+      { threshold: 0.12 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <section className="inv-section" id="couple" style={{ background: 'linear-gradient(180deg, #FAF7F2 0%, #F5EFE6 100%)' }}>
       <svg className="branch-deco top-left bloom-on-scroll" width="200" height="180" viewBox="0 0 200 180" fill="none" aria-hidden="true" style={{ opacity: 0.45 }}>
@@ -260,33 +305,36 @@ export default function CoupleSection() {
           ❝ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ❞
         </div>
 
-        <CoupleIllustration />
-        <GoldenWeddingRings />
+        {/* Synchronized Scroll Trigger: Groom & Bride glide from opposite sides to hold hands, while Groom & Bride cards slide in from their respective sides */}
+        <div ref={uniteRef} className={`couple-unite-trigger ${united ? 'visible' : ''}`}>
+          <CoupleIllustration />
+          <GoldenWeddingRings />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', alignItems: 'center', maxWidth: 480, margin: '0 auto' }}>
-          <PersonCard
-            role="The Groom"
-            name="Muhammed Sinan"
-            parentLabel="SON OF"
-            fatherName="MR ZUBAIR MUSLIYAR"
-            motherName="MRS SUMAYYA"
-            side="groom"
-          />
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.2rem 0' }} aria-hidden="true">
-            <svg viewBox="0 0 140 24" fill="none" style={{ width: 140, height: 24 }}>
-              <line x1="0" y1="12" x2="52" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
-              <path d="M70 4 Q76 9 82 12 Q76 15 70 20 Q64 15 58 12 Q64 9 70 4Z" fill="#C9A84C" opacity="0.7" />
-              <line x1="88" y1="12" x2="140" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
-            </svg>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', alignItems: 'center', maxWidth: 480, margin: '0 auto' }}>
+            <PersonCard
+              role="The Groom"
+              name="Muhammed Sinan"
+              parentLabel="SON OF"
+              fatherName="MR ZUBAIR MUSLIYAR"
+              motherName="MRS SUMAYYA"
+              side="groom"
+            />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.2rem 0' }} aria-hidden="true">
+              <svg viewBox="0 0 140 24" fill="none" style={{ width: 140, height: 24 }}>
+                <line x1="0" y1="12" x2="52" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
+                <path d="M70 4 Q76 9 82 12 Q76 15 70 20 Q64 15 58 12 Q64 9 70 4Z" fill="#C9A84C" opacity="0.7" />
+                <line x1="88" y1="12" x2="140" y2="12" stroke="#C9A84C" strokeWidth="0.8" opacity="0.5" />
+              </svg>
+            </div>
+            <PersonCard
+              role="The Bride"
+              name="Nasleena Nasrin"
+              parentLabel="DAUGHTER OF"
+              fatherName="MR JAMALUDHEEN"
+              motherName="MRS SALMA"
+              side="bride"
+            />
           </div>
-          <PersonCard
-            role="The Bride"
-            name="Nasleena Nasrin"
-            parentLabel="DAUGHTER OF"
-            fatherName="MR JAMALUDHEEN"
-            motherName="MRS SALMA"
-            side="bride"
-          />
         </div>
       </div>
 
