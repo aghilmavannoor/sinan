@@ -1,6 +1,12 @@
 import { VENUE } from '../config/venue'
 
-const WA_MSG = encodeURIComponent(
+function getShareHref() {
+  const webUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname}`
+      : ''
+
+  const message =
 `✨ Wedding Invitation ✨
 
 Muhammed Sinan & Nasleena Nasrin
@@ -9,11 +15,13 @@ invite you to celebrate their Wedding Ceremony!
 📅 Saturday, 05 December 2026
 🕐 At 01:00 PM
 📍 ${VENUE.name}, ${VENUE.line1}, ${VENUE.city}
-🗺️ Map: ${VENUE.mapsUrl}
+🗺️ Map: ${VENUE.mapsUrl}${webUrl ? `\n💌 Invitation: ${webUrl}` : ''}
 
 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 Your presence will be our greatest blessing. 🌸`
-)
+
+  return `https://wa.me/?text=${encodeURIComponent(message)}`
+}
 
 const CAL_URL = VENUE.calUrl
 
@@ -33,6 +41,7 @@ const btn = {
 }
 
 export default function FloatingActions() {
+  const waHref = getShareHref()
   return (
     <div style={{
       position:'fixed',
@@ -45,7 +54,7 @@ export default function FloatingActions() {
       zIndex: 998,
     }}>
       <a
-        href={`https://wa.me/?text=${WA_MSG}`}
+        href={waHref}
         target="_blank"
         rel="noopener noreferrer"
         title="Share on WhatsApp"
