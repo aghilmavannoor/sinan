@@ -1,3 +1,5 @@
+import { VENUE } from '../config/venue'
+
 const WA_MSG = encodeURIComponent(
 `✨ Wedding Invitation ✨
 
@@ -6,18 +8,14 @@ invite you to celebrate their Wedding Ceremony!
 
 📅 Saturday, 05 December 2026
 🕐 At 01:00 PM
-📍 Vadakkenecholi House, Rampoyil, Madavoor, Kozhikode, Kerala, India
+📍 ${VENUE.name}, ${VENUE.line1}, ${VENUE.city}
+🗺️ Map: ${VENUE.mapsUrl}
 
 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
 Your presence will be our greatest blessing. 🌸`
 )
 
-const CAL_URL =
-  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-  '&text=Muhammed+Sinan+%26+Nasleena+Nasrin+Wedding' +
-  '&dates=20261205T073000Z%2F20261205T113000Z' +
-  '&details=Wedding+Ceremony+%E2%80%94+Vadakkenecholi+House%2C+Rampoyil%2C+Madavoor%2C+Kozhikode%2C+Kerala%2C+India' +
-  '&location=Vadakkenecholi+House%2C+Rampoyil%2C+Madavoor%2C+Kozhikode%2C+Kerala%2C+India'
+const CAL_URL = VENUE.calUrl
 
 const btn = {
   display:'flex', alignItems:'center', gap:'0.5rem',

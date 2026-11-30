@@ -1,13 +1,5 @@
 import MoonDivider from './MoonDivider'
-
-const VENUE = {
-  name:    'Vadakkenecholi House',
-  line1:   'Rampoyil, Madavoor',
-  city:    'Kozhikode, Kerala, India',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vadakkenecholi+House+Rampoyil+Madavoor+Kozhikode+Kerala+India',
-  embedUrl:'https://maps.google.com/maps?q=Vadakkenecholi+House,+Rampoyil,+Madavoor,+Kozhikode,+Kerala,+India&output=embed',
-  calUrl:  'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Muhammed+Sinan+%26+Nasleena+Nasrin+Wedding&dates=20261205T073000Z%2F20261205T113000Z&details=Wedding+Ceremony+at+Vadakkenecholi+House%2C+Rampoyil%2C+Madavoor%2C+Kozhikode%2C+Kerala%2C+India&location=Vadakkenecholi+House%2C+Rampoyil%2C+Madavoor%2C+Kozhikode%2C+Kerala%2C+India',
-}
+import { VENUE } from '../config/venue'
 
 export default function LocationSection() {
   return (
