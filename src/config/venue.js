@@ -1,5 +1,6 @@
 const ADDRESS = 'Vadakkenecholi House, Rampoyil, Madavoor, Kozhikode, Kerala, India'
-const MAPS_LINK = 'https://maps.app.goo.gl/QbS1v92PhDoGWPLM6?g_st=ac'
+const EXACT_COORDS = '11.3555526,75.8706949'
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${EXACT_COORDS}`
 
 export const VENUE = {
   name: 'Vadakkenecholi House',
@@ -10,6 +11,6 @@ export const VENUE = {
     'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     `&text=${encodeURIComponent('Muhammed Sinan & Nasleena Nasrin Wedding')}` +
     '&dates=20261205T073000Z%2F20261205T113000Z' +
-    `&details=${encodeURIComponent(`Wedding Ceremony at ${ADDRESS}\nDirections: ${MAPS_LINK}`)}` +
-    `&location=${encodeURIComponent(ADDRESS)}`,
+    `&details=${encodeURIComponent(`Wedding Ceremony at ${ADDRESS}\nExact Pin: ${MAPS_LINK}`)}` +
+    `&location=${encodeURIComponent(`${ADDRESS} (${EXACT_COORDS})`)}`,
 }
