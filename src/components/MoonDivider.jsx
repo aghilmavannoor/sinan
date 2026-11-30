@@ -1,39 +1,36 @@
-/* Smooth Floral & Celestial Transition Divider — blooms on scroll */
+/* Minimalist Celestial & Subtle Blossom Transition Divider */
 export default function MoonDivider({ color = '#C9A84C', opacity = 0.72 }) {
   const s = `rgba(${hexToRgb(color)},${opacity})`
-  const petalFill = color === '#FAF7F2' ? 'rgba(250,229,235,0.85)' : '#F5D0D8'
-  const petalAlt  = color === '#FAF7F2' ? 'rgba(242,196,206,0.85)' : '#F2BAC8'
+  const petalFill = color === '#FAF7F2' ? 'rgba(250,229,235,0.75)' : '#F5D0D8'
 
   return (
-    <div className="bloom-on-scroll" style={{ textAlign: 'center', margin: '2.4rem auto 0.6rem', lineHeight: 0 }}>
-      <svg viewBox="0 0 420 44" fill="none" width="100%" style={{ maxWidth: 420, margin: '0 auto' }} aria-hidden="true">
-        {/* Flowing floral branches left & right */}
-        <path d="M12 22 Q78 14 148 22" stroke={s} strokeWidth="0.95" fill="none" />
-        <path d="M408 22 Q342 14 272 22" stroke={s} strokeWidth="0.95" fill="none" />
+    <div className="bloom-on-scroll" style={{ textAlign: 'center', margin: '2.2rem auto 0.4rem', lineHeight: 0 }}>
+      <svg viewBox="0 0 420 36" fill="none" width="100%" style={{ maxWidth: 380, margin: '0 auto' }} aria-hidden="true">
+        <path d="M24 18 Q92 14 156 18" stroke={s} strokeWidth="0.9" fill="none" />
+        <path d="M396 18 Q328 14 264 18" stroke={s} strokeWidth="0.9" fill="none" />
 
-        {/* Sage leaves */}
-        <ellipse cx="132" cy="25" rx="6.5" ry="2.5" fill="#9BAD9A" opacity="0.55" transform="rotate(-18 132 25)" />
-        <ellipse cx="288" cy="25" rx="6.5" ry="2.5" fill="#9BAD9A" opacity="0.55" transform="rotate(18 288 25)" />
+        {/* Subtle tiny sage leaves */}
+        <ellipse cx="144" cy="20" rx="5" ry="2" fill="#9BAD9A" opacity="0.45" transform="rotate(-18 144 20)" />
+        <ellipse cx="276" cy="20" rx="5" ry="2" fill="#9BAD9A" opacity="0.45" transform="rotate(18 276 20)" />
 
-        {/* Left & Right blooming cherry blossoms */}
-        <g className="bloom-flower" transform="translate(152, 22)">
-          {[0, 72, 144, 216, 288].map((deg, idx) => (
-            <ellipse key={idx} cx="0" cy="-5" rx="3.2" ry="5" fill={idx % 2 === 0 ? petalFill : petalAlt} transform={`rotate(${deg})`} />
+        {/* Minimalist tiny side buds */}
+        <g className="bloom-flower" transform="translate(158, 18)">
+          {[0, 72, 144, 216, 288].map((deg) => (
+            <ellipse key={deg} cx="0" cy="-3.4" rx="2.1" ry="3.4" fill={petalFill} transform={`rotate(${deg})`} />
           ))}
-          <circle cx="0" cy="0" r="2.1" fill={s} />
+          <circle cx="0" cy="0" r="1.4" fill={s} />
+        </g>
+        <g className="bloom-flower" transform="translate(262, 18)" style={{ transitionDelay: '0.1s' }}>
+          {[0, 72, 144, 216, 288].map((deg) => (
+            <ellipse key={deg} cx="0" cy="-3.4" rx="2.1" ry="3.4" fill={petalFill} transform={`rotate(${deg})`} />
+          ))}
+          <circle cx="0" cy="0" r="1.4" fill={s} />
         </g>
 
-        <g className="bloom-flower" transform="translate(268, 22)" style={{ transitionDelay: '0.12s' }}>
-          {[0, 72, 144, 216, 288].map((deg, idx) => (
-            <ellipse key={idx} cx="0" cy="-5" rx="3.2" ry="5" fill={idx % 2 === 0 ? petalFill : petalAlt} transform={`rotate(${deg})`} />
-          ))}
-          <circle cx="0" cy="0" r="2.1" fill={s} />
-        </g>
-
-        {/* Center crescent moons & diamond star */}
-        <path d="M180 22 Q190 12 200 22 Q195 16 188 16 Q181 16 180 22 Z" fill={s} />
-        <path d="M210 13 L213.8 22 L210 31 L206.2 22 Z" fill={s} opacity="0.9" />
-        <path d="M240 22 Q230 12 220 22 Q225 16 232 16 Q239 16 240 22 Z" fill={s} />
+        {/* Center crescents & star */}
+        <path d="M184 18 Q193 10 202 18 Q197 13 191 13 Q185 13 184 18 Z" fill={s} />
+        <path d="M210 11 L213 18 L210 25 L207 18 Z" fill={s} opacity="0.9" />
+        <path d="M236 18 Q227 10 218 18 Q223 13 229 13 Q235 13 236 18 Z" fill={s} />
       </svg>
     </div>
   )

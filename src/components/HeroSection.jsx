@@ -1,35 +1,26 @@
 import MoonDivider from './MoonDivider'
 
-function FloralCorner({ delay = '0s' }) {
+function FloralCorner({ delay = '0s', withBlossom = true }) {
   return (
     <svg viewBox="0 0 120 120" fill="none" style={{ width: '100%', height: '100%' }}>
       <line x1="0" y1="0" x2="120" y2="0" stroke="#C9A84C" strokeWidth="0.9" opacity="0.5" />
       <line x1="0" y1="0" x2="0" y2="120" stroke="#C9A84C" strokeWidth="0.9" opacity="0.5" />
-      <path d="M0 0 Q48 18 75 75 Q88 105 95 120" stroke="#C9A84C" strokeWidth="1.1" fill="none" opacity="0.5" />
-      <path d="M48 18 Q78 8 108 18" stroke="#C9A84C" strokeWidth="0.9" fill="none" opacity="0.4" />
-
-      <g className="bloom-flower" style={{ transitionDelay: delay }}>
-        <circle cx="108" cy="18" r="6.5" fill="#F5D0D8" opacity="0.9" />
-        <circle cx="101" cy="12" r="4.5" fill="#F2C4CE" opacity="0.9" />
-        <circle cx="115" cy="12" r="4.5" fill="#F2C4CE" opacity="0.9" />
-        <circle cx="99"  cy="20" r="4"   fill="#FAD5DD" opacity="0.9" />
-        <circle cx="117" cy="20" r="4"   fill="#FAD5DD" opacity="0.9" />
-        <circle cx="108" cy="10" r="3"   fill="#F5D0D8" opacity="0.9" />
-        <circle cx="108" cy="17" r="2.2" fill="#C9A84C" opacity="0.7" />
-      </g>
-
-      <g className="bloom-flower" style={{ transitionDelay: delay }}>
-        <circle cx="75"  cy="75" r="5.5" fill="#F5D0D8" opacity="0.8" />
-        <circle cx="69"  cy="70" r="3.8" fill="#F2C4CE" opacity="0.8" />
-        <circle cx="81"  cy="70" r="3.8" fill="#F2C4CE" opacity="0.8" />
-        <circle cx="67"  cy="78" r="3.5" fill="#FAD5DD" opacity="0.8" />
-        <circle cx="83"  cy="78" r="3.5" fill="#FAD5DD" opacity="0.8" />
-        <circle cx="75"  cy="67" r="2.5" fill="#F5D0D8" opacity="0.8" />
-        <circle cx="75"  cy="74" r="1.9" fill="#C9A84C" opacity="0.6" />
-      </g>
-
-      <ellipse cx="116" cy="28" rx="5.5" ry="2.4" fill="#9BAD9A" opacity="0.38" transform="rotate(28 116 28)" />
-      <ellipse cx="82"  cy="65" rx="5"   ry="2.2" fill="#9BAD9A" opacity="0.33" transform="rotate(-20 82 65)" />
+      {withBlossom && (
+        <>
+          <path d="M0 0 Q48 18 75 75" stroke="#C9A84C" strokeWidth="1" fill="none" opacity="0.45" />
+          <path d="M48 18 Q78 8 108 18" stroke="#C9A84C" strokeWidth="0.85" fill="none" opacity="0.38" />
+          <g className="bloom-flower" style={{ transitionDelay: delay }}>
+            <circle cx="108" cy="18" r="6"   fill="#F5D0D8" opacity="0.9" />
+            <circle cx="101" cy="12" r="4.2" fill="#F2C4CE" opacity="0.9" />
+            <circle cx="115" cy="12" r="4.2" fill="#F2C4CE" opacity="0.9" />
+            <circle cx="99"  cy="20" r="3.8" fill="#FAD5DD" opacity="0.9" />
+            <circle cx="117" cy="20" r="3.8" fill="#FAD5DD" opacity="0.9" />
+            <circle cx="108" cy="10" r="2.8" fill="#F5D0D8" opacity="0.9" />
+            <circle cx="108" cy="17" r="2"   fill="#C9A84C" opacity="0.7" />
+          </g>
+          <ellipse cx="116" cy="28" rx="5" ry="2.2" fill="#9BAD9A" opacity="0.35" transform="rotate(28 116 28)" />
+        </>
+      )}
     </svg>
   )
 }
@@ -132,15 +123,15 @@ export default function HeroSection() {
           <FloatingPinkHeart size={11} duration="5.3s" delay="0.9s"  style={{ top: '52%', right: '11%' }} />
           <FloatingPinkHeart size={15} duration="4.5s" delay="1.4s"  style={{ top: '64%', right: '7%' }} />
 
-          {/* Floral frame corners (bloom on scroll/enter) */}
+          {/* Floral frame corners (diagonal blossom accents + gold filigree lines) */}
           {[
-            { pos: 'tl', delay: '0.05s', style: { top: 0, left: 0, width: 120, height: 120 } },
-            { pos: 'tr', delay: '0.15s', style: { top: 0, right: 0, width: 120, height: 120, transform: 'scaleX(-1)' } },
-            { pos: 'bl', delay: '0.25s', style: { bottom: 0, left: 0, width: 120, height: 120, transform: 'scaleY(-1)' } },
-            { pos: 'br', delay: '0.35s', style: { bottom: 0, right: 0, width: 120, height: 120, transform: 'scale(-1)' } },
-          ].map(({ pos, delay, style }) => (
+            { pos: 'tl', withBlossom: true,  delay: '0.05s', style: { top: 0, left: 0, width: 110, height: 110 } },
+            { pos: 'tr', withBlossom: false, delay: '0s',    style: { top: 0, right: 0, width: 85, height: 85, transform: 'scaleX(-1)' } },
+            { pos: 'bl', withBlossom: false, delay: '0s',    style: { bottom: 0, left: 0, width: 85, height: 85, transform: 'scaleY(-1)' } },
+            { pos: 'br', withBlossom: true,  delay: '0.25s', style: { bottom: 0, right: 0, width: 110, height: 110, transform: 'scale(-1)' } },
+          ].map(({ pos, withBlossom, delay, style }) => (
             <div key={pos} style={{ position: 'absolute', ...style, pointerEvents: 'none' }}>
-              <FloralCorner delay={delay} />
+              <FloralCorner delay={delay} withBlossom={withBlossom} />
             </div>
           ))}
 

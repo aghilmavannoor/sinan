@@ -12,11 +12,11 @@ export default function ClosingSection() {
       }}
     >
       {/* Blooming cherry blossom branch decor left */}
-      <svg className="branch-deco bottom-left bloom-on-scroll" width="280" height="300" viewBox="0 0 280 300" fill="none" aria-hidden="true" style={{ opacity: 0.48 }}>
-        <path d="M0 300 Q75 215 128 155 Q168 100 210 50" stroke="#C4A09E" strokeWidth="2.3" fill="none" />
-        <path d="M128 155 Q170 138 210 128" stroke="#C4A09E" strokeWidth="1.6" fill="none" opacity="0.7" />
-        {[[210, 50, 10], [210, 128, 8.5], [150, 195, 8], [75, 268, 7]].map(([cx, cy, r], i) => (
-          <g key={i} className="bloom-flower" style={{ transitionDelay: `${0.08 * i}s` }} opacity="0.88">
+      <svg className="branch-deco bottom-left bloom-on-scroll" width="240" height="250" viewBox="0 0 280 300" fill="none" aria-hidden="true" style={{ opacity: 0.42 }}>
+        <path d="M0 300 Q75 215 128 155 Q168 100 210 50" stroke="#C4A09E" strokeWidth="2.1" fill="none" />
+        <path d="M128 155 Q170 138 210 128" stroke="#C4A09E" strokeWidth="1.4" fill="none" opacity="0.65" />
+        {[[210, 50, 9], [210, 128, 7.5]].map(([cx, cy, r], i) => (
+          <g key={i} className="bloom-flower" style={{ transitionDelay: `${0.08 * i}s` }} opacity="0.86">
             <circle cx={cx} cy={cy} r={r} fill="#F5D0D8" />
             <circle cx={cx - r * 0.8} cy={cy - r * 0.7} r={r * 0.65} fill="#F2C4CE" />
             <circle cx={cx + r * 0.8} cy={cy - r * 0.7} r={r * 0.65} fill="#F2C4CE" />
@@ -29,11 +29,11 @@ export default function ClosingSection() {
       </svg>
 
       {/* Blooming cherry blossom branch decor right */}
-      <svg className="branch-deco bottom-right bloom-on-scroll" width="280" height="300" viewBox="0 0 280 300" fill="none" aria-hidden="true" style={{ opacity: 0.48 }}>
-        <path d="M0 300 Q75 215 128 155 Q168 100 210 50" stroke="#C4A09E" strokeWidth="2.3" fill="none" />
-        <path d="M128 155 Q170 138 210 128" stroke="#C4A09E" strokeWidth="1.6" fill="none" opacity="0.7" />
-        {[[210, 50, 10], [210, 128, 8.5], [150, 195, 8]].map(([cx, cy, r], i) => (
-          <g key={i} className="bloom-flower" style={{ transitionDelay: `${0.08 * i}s` }} opacity="0.85">
+      <svg className="branch-deco bottom-right bloom-on-scroll" width="240" height="250" viewBox="0 0 280 300" fill="none" aria-hidden="true" style={{ opacity: 0.42 }}>
+        <path d="M0 300 Q75 215 128 155 Q168 100 210 50" stroke="#C4A09E" strokeWidth="2.1" fill="none" />
+        <path d="M128 155 Q170 138 210 128" stroke="#C4A09E" strokeWidth="1.4" fill="none" opacity="0.65" />
+        {[[210, 50, 9], [210, 128, 7.5]].map(([cx, cy, r], i) => (
+          <g key={i} className="bloom-flower" style={{ transitionDelay: `${0.08 * i}s` }} opacity="0.84">
             <circle cx={cx} cy={cy} r={r} fill="#F5D0D8" />
             <circle cx={cx - r * 0.8} cy={cy - r * 0.7} r={r * 0.65} fill="#F2C4CE" />
             <circle cx={cx + r * 0.8} cy={cy - r * 0.7} r={r * 0.65} fill="#F2C4CE" />

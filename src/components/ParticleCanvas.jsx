@@ -184,8 +184,8 @@ export default function ParticleCanvas({ active = true, intensity = 'normal', bu
     const H = ref.current.height || window.innerHeight
     const cx = W / 2
     const cy = H / 2
-    for (let i = 0; i < 40; i++) sparks.current.push(makeBurstSpark(cx, cy))
-    for (let i = 0; i < 10; i++) petals.current.push(makePetal(W, rnd(-20, H * 0.3)))
+    for (let i = 0; i < 36; i++) sparks.current.push(makeBurstSpark(cx, cy))
+    for (let i = 0; i < 4; i++) petals.current.push(makePetal(W, rnd(-20, H * 0.3)))
   }, [burstKey, reducedMotion])
 
   // Tap/click anywhere spawns gentle tiny hearts (#3) + listen for countdown celebration (#12)
@@ -233,7 +233,7 @@ export default function ParticleCanvas({ active = true, intensity = 'normal', bu
     window.addEventListener('resize', resize)
 
     if (petals.current.length === 0) {
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 5; i++) {
         petals.current.push(makePetal(W, rnd(0, H * 0.8)))
       }
     }
@@ -241,10 +241,10 @@ export default function ParticleCanvas({ active = true, intensity = 'normal', bu
     const animate = () => {
       ctx.clearRect(0, 0, W, H)
       const isGentle  = intensityRef.current === 'gentle'
-      const maxPetals = isGentle ? 22 : 52
-      const petalRate = isGentle ? 0.14 : 0.34
-      const maxSparks = isGentle ? 16 : 32
-      const sparkRate = isGentle ? 0.10 : 0.20
+      const maxPetals = isGentle ? 10 : 20
+      const petalRate = isGentle ? 0.07 : 0.14
+      const maxSparks = isGentle ? 14 : 26
+      const sparkRate = isGentle ? 0.09 : 0.18
 
       if (petals.current.length < maxPetals && Math.random() < petalRate) petals.current.push(makePetal(W))
       if (sparks.current.length < maxSparks && Math.random() < sparkRate) sparks.current.push(makeSpark(W, H))

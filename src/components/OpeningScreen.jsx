@@ -25,11 +25,10 @@ function SakuraFlower({ cx, cy, r = 10, opacity = 0.9 }) {
 function CardCornerFloral() {
   return (
     <svg viewBox="0 0 90 90" fill="none" style={{ width: '100%', height: '100%' }}>
-      <path d="M0 0 Q38 14 58 58 Q68 80 74 90" stroke="#C9A84C" strokeWidth="1" opacity="0.5" fill="none" />
-      <path d="M36 14 Q60 6 84 14" stroke="#C9A84C" strokeWidth="0.9" opacity="0.4" fill="none" />
-      <SakuraFlower cx={78} cy={14} r={7.5} opacity={0.9} />
-      <SakuraFlower cx={56} cy={56} r={6.5} opacity={0.85} />
-      <ellipse cx={64} cy={22} rx="5" ry="2.2" fill="#9BAD9A" opacity="0.45" transform="rotate(24 64 22)" />
+      <path d="M0 0 Q38 14 58 58 Q68 80 74 90" stroke="#C9A84C" strokeWidth="0.9" opacity="0.45" fill="none" />
+      <path d="M36 14 Q60 6 84 14" stroke="#C9A84C" strokeWidth="0.85" opacity="0.38" fill="none" />
+      <SakuraFlower cx={76} cy={14} r={7} opacity={0.85} />
+      <ellipse cx={62} cy={22} rx="4.5" ry="2" fill="#9BAD9A" opacity="0.4" transform="rotate(24 62 22)" />
     </svg>
   )
 }
@@ -141,41 +140,23 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
         <circle cx="62" cy="66" r="1.6" fill="rgba(250,247,242,0.4)" />
       </svg>
 
-      {/* Cherry Blossom Branches framing corners */}
-      <svg className={`${styles.branch} ${styles.branchTopLeft}`} viewBox="0 0 340 280" fill="none" aria-hidden="true">
-        <path d="M-10 -10 Q75 55 145 95 Q205 128 265 138" stroke="#B78F8D" strokeWidth="2.8" fill="none" opacity="0.55" />
-        <path d="M75 52 Q95 112 110 158" stroke="#B78F8D" strokeWidth="2" fill="none" opacity="0.45" />
-        <path d="M160 102 Q185 68 225 48" stroke="#B78F8D" strokeWidth="1.6" fill="none" opacity="0.42" />
-        <ellipse cx="132" cy="84" rx="9" ry="3.5" fill="#9BAD9A" opacity="0.48" transform="rotate(-28 132 84)" />
-        <ellipse cx="204" cy="112" rx="8" ry="3.2" fill="#9BAD9A" opacity="0.42" transform="rotate(18 204 112)" />
-        <SakuraFlower cx={72} cy={50} r={14} opacity={0.92} />
-        <SakuraFlower cx={148} cy={95} r={16} opacity={0.95} />
-        <SakuraFlower cx={224} cy={50} r={12} opacity={0.88} />
-        <SakuraFlower cx={265} cy={138} r={13} opacity={0.9} />
-        <SakuraFlower cx={112} cy={158} r={12} opacity={0.88} />
-      </svg>
-
+      {/* Cherry Blossom Branches framing lower corners */}
       <svg className={`${styles.branch} ${styles.branchLeft}`} viewBox="0 0 360 450" fill="none" aria-hidden="true">
-        <path d="M0 450 Q70 320 115 240 Q155 165 175 85" stroke="#B78F8D" strokeWidth="2.8" fill="none" opacity="0.55" />
-        <path d="M115 240 Q175 218 225 195" stroke="#B78F8D" strokeWidth="2" fill="none" opacity="0.45" />
-        <path d="M140 300 Q185 272 230 258" stroke="#B78F8D" strokeWidth="1.7" fill="none" opacity="0.4" />
-        <ellipse cx="182" cy="97" rx="8.5" ry="3.2" fill="#9BAD9A" opacity="0.45" transform="rotate(-30 182 97)" />
-        <ellipse cx="226" cy="183" rx="8" ry="3" fill="#9BAD9A" opacity="0.42" transform="rotate(20 226 183)" />
-        <SakuraFlower cx={175} cy={85} r={15} opacity={0.92} />
-        <SakuraFlower cx={225} cy={195} r={14} opacity={0.9} />
-        <SakuraFlower cx={230} cy={258} r={13} opacity={0.88} />
-        <SakuraFlower cx={145} cy={325} r={12} opacity={0.86} />
-        <SakuraFlower cx={82} cy={210} r={11} opacity={0.82} />
+        <path d="M0 450 Q70 320 115 240 Q155 165 175 85" stroke="#B78F8D" strokeWidth="2.4" fill="none" opacity="0.48" />
+        <path d="M115 240 Q175 218 225 195" stroke="#B78F8D" strokeWidth="1.8" fill="none" opacity="0.38" />
+        <ellipse cx="182" cy="97" rx="8" ry="3" fill="#9BAD9A" opacity="0.42" transform="rotate(-30 182 97)" />
+        <ellipse cx="226" cy="183" rx="7.5" ry="2.8" fill="#9BAD9A" opacity="0.38" transform="rotate(20 226 183)" />
+        <SakuraFlower cx={175} cy={85} r={13} opacity={0.88} />
+        <SakuraFlower cx={225} cy={195} r={12} opacity={0.85} />
+        <SakuraFlower cx={112} cy={258} r={10} opacity={0.78} />
       </svg>
 
       <svg className={`${styles.branch} ${styles.branchRight}`} viewBox="0 0 360 450" fill="none" aria-hidden="true">
-        <path d="M0 450 Q70 320 115 240 Q155 165 175 85" stroke="#B78F8D" strokeWidth="2.8" fill="none" opacity="0.52" />
-        <path d="M115 240 Q175 218 220 195" stroke="#B78F8D" strokeWidth="2" fill="none" opacity="0.42" />
-        <ellipse cx="182" cy="97" rx="8.5" ry="3.2" fill="#9BAD9A" opacity="0.42" transform="rotate(-30 182 97)" />
-        <SakuraFlower cx={175} cy={85} r={15} opacity={0.9} />
-        <SakuraFlower cx={220} cy={195} r={14} opacity={0.88} />
-        <SakuraFlower cx={230} cy={258} r={12} opacity={0.86} />
-        <SakuraFlower cx={65} cy={375} r={12} opacity={0.84} />
+        <path d="M0 450 Q70 320 115 240 Q155 165 175 85" stroke="#B78F8D" strokeWidth="2.4" fill="none" opacity="0.46" />
+        <path d="M115 240 Q175 218 220 195" stroke="#B78F8D" strokeWidth="1.8" fill="none" opacity="0.36" />
+        <ellipse cx="182" cy="97" rx="8" ry="3" fill="#9BAD9A" opacity="0.38" transform="rotate(-30 182 97)" />
+        <SakuraFlower cx={175} cy={85} r={13} opacity={0.86} />
+        <SakuraFlower cx={220} cy={195} r={11.5} opacity={0.82} />
       </svg>
 
       {/* ========================================================
@@ -309,10 +290,8 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
           <div className={styles.revealedCard}>
             <div className={styles.revealedInnerBorder} />
 
-            {/* Decorative cherry blossom corners */}
+            {/* Decorative cherry blossom corners (diagonal pairing for light elegance) */}
             <div className={`${styles.cardCorner} ${styles.cornerTL}`}><CardCornerFloral /></div>
-            <div className={`${styles.cardCorner} ${styles.cornerTR}`}><CardCornerFloral /></div>
-            <div className={`${styles.cardCorner} ${styles.cornerBL}`}><CardCornerFloral /></div>
             <div className={`${styles.cardCorner} ${styles.cornerBR}`}><CardCornerFloral /></div>
 
             <div className={styles.cardBody}>

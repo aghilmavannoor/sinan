@@ -88,11 +88,10 @@ function CoupleIllustration() {
           />
         </g>
 
-        {/* Ground floral garland & blooming cherry blossoms */}
+        {/* Subtle ground floral line & 4 tasteful blossoms */}
         <line x1="40" y1="195" x2="280" y2="195" stroke="#C9A84C" strokeWidth="0.9" opacity="0.45" />
         {[
-          [56, 188, 10], [74, 194, 8], [264, 188, 10], [246, 194, 8],
-          [54, 116, 9], [266, 116, 9], [88, 68, 8], [232, 68, 8]
+          [60, 188, 9], [260, 188, 9], [60, 108, 8], [260, 108, 8]
         ].map(([cx, cy, r], i) => (
           <g key={i} className="bloom-flower" style={{ transitionDelay: `${0.08 * i}s` }} opacity="0.92">
             <g transform={`translate(${cx},${cy})`}>
@@ -232,17 +231,9 @@ function PersonCard({ role, name, parentLabel, fatherName, motherName, side }) {
         {motherName}
       </p>
 
-      <svg viewBox="0 0 60 30" fill="none" style={{ width: 60, margin: '1rem auto 0' }}>
-        <g className="bloom-flower">
-          <circle cx="30" cy="15" r="8"   fill="#F5D0D8" opacity="0.75" />
-          <circle cx="22" cy="11" r="5.5" fill="#F2C4CE" opacity="0.75" />
-          <circle cx="38" cy="11" r="5.5" fill="#F2C4CE" opacity="0.75" />
-          <circle cx="20" cy="17" r="5"   fill="#FAD5DD" opacity="0.75" />
-          <circle cx="40" cy="17" r="5"   fill="#FAD5DD" opacity="0.75" />
-          <circle cx="30" cy="8"  r="3.5" fill="#F5D0D8" opacity="0.75" />
-          <circle cx="30" cy="14" r="2.5" fill="#C9A84C" opacity="0.65" />
-        </g>
-      </svg>
+      <div style={{ marginTop: '0.9rem', color: 'var(--gold)', fontSize: '0.78rem', opacity: 0.65, letterSpacing: '0.45em' }}>
+        ✦
+      </div>
     </div>
   )
 }
@@ -294,30 +285,15 @@ export default function CoupleSection() {
 
   return (
     <section className="inv-section" id="couple" style={{ background: 'linear-gradient(180deg, #FAF7F2 0%, #F5EFE6 100%)' }}>
-      <svg className="branch-deco top-left bloom-on-scroll" width="200" height="180" viewBox="0 0 200 180" fill="none" aria-hidden="true" style={{ opacity: 0.45 }}>
-        <path d="M0 180 Q55 110 95 70 Q128 38 165 10" stroke="#C4A09E" strokeWidth="2" fill="none" />
-        <path d="M95 70 Q130 58 162 60" stroke="#C4A09E" strokeWidth="1.4" fill="none" />
+      <svg className="branch-deco top-left bloom-on-scroll" width="180" height="160" viewBox="0 0 200 180" fill="none" aria-hidden="true" style={{ opacity: 0.38 }}>
+        <path d="M0 180 Q55 110 95 70 Q128 38 165 10" stroke="#C4A09E" strokeWidth="1.8" fill="none" />
         <g className="bloom-flower">
-          <circle cx="162" cy="60" r="7" fill="#F5D0D8" />
-          <circle cx="155" cy="54" r="5" fill="#F2C4CE" />
-          <circle cx="169" cy="54" r="5" fill="#F2C4CE" />
-          <circle cx="152" cy="63" r="4.5" fill="#FAD5DD" />
-          <circle cx="172" cy="63" r="4.5" fill="#FAD5DD" />
-          <circle cx="162" cy="51" r="3.2" fill="#F5D0D8" />
-          <circle cx="162" cy="59" r="2.5" fill="#C9A84C" opacity="0.7" />
-        </g>
-      </svg>
-      <svg className="branch-deco top-right bloom-on-scroll" width="200" height="180" viewBox="0 0 200 180" fill="none" aria-hidden="true" style={{ opacity: 0.45 }}>
-        <path d="M0 180 Q55 110 95 70 Q128 38 165 10" stroke="#C4A09E" strokeWidth="2" fill="none" />
-        <path d="M95 70 Q130 58 162 60" stroke="#C4A09E" strokeWidth="1.4" fill="none" />
-        <g className="bloom-flower">
-          <circle cx="162" cy="60" r="7" fill="#F5D0D8" />
-          <circle cx="155" cy="54" r="5" fill="#F2C4CE" />
-          <circle cx="169" cy="54" r="5" fill="#F2C4CE" />
-          <circle cx="152" cy="63" r="4.5" fill="#FAD5DD" />
-          <circle cx="172" cy="63" r="4.5" fill="#FAD5DD" />
-          <circle cx="162" cy="51" r="3.2" fill="#F5D0D8" />
-          <circle cx="162" cy="59" r="2.5" fill="#C9A84C" opacity="0.7" />
+          <circle cx="162" cy="30" r="6.5" fill="#F5D0D8" />
+          <circle cx="155" cy="24" r="4.5" fill="#F2C4CE" />
+          <circle cx="169" cy="24" r="4.5" fill="#F2C4CE" />
+          <circle cx="152" cy="33" r="4"   fill="#FAD5DD" />
+          <circle cx="172" cy="33" r="4"   fill="#FAD5DD" />
+          <circle cx="162" cy="29" r="2.2" fill="#C9A84C" opacity="0.7" />
         </g>
       </svg>
 
