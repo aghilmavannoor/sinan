@@ -117,21 +117,21 @@ export default function WedoraFooter() {
 
         {/* Website link */}
         <a
-          href="https://wedora-collection.vercel.app"
+          href="https://wedora-collection.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '0.62rem',
-            letterSpacing: '0.24em',
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            letterSpacing: '0.18em',
             color: 'var(--burgundy)',
-            textTransform: 'uppercase',
             marginTop: '0.35rem',
-            borderBottom: '1px solid rgba(139,58,82,0.3)',
+            borderBottom: '1.5px solid rgba(139,58,82,0.35)',
             paddingBottom: '2px',
           }}
         >
-          wedora-collection.vercel.app
+          wedora-collection
         </a>
       </div>
     </footer>
