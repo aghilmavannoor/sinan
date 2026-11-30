@@ -241,8 +241,9 @@
 }
 .cardPeekNames {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.35rem, 3.8vw, 1.9rem);
+  font-size: clamp(1.05rem, 3.2vw, 1.55rem);
   color: #8B3A52;
+  white-space: nowrap;
 }
 
 /* Layer 3: Front Pocket Triangles */
@@ -510,9 +511,10 @@
 }
 .name {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(2.15rem, 6.5vw, 3.35rem);
+  font-size: clamp(1.95rem, 6.2vw, 3.1rem);
   color: #8B3A52;
-  line-height: 1.12;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .amp {
   font-family: 'Great Vibes', cursive;

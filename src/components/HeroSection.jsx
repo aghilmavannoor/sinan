@@ -157,15 +157,15 @@ export default function HeroSection() {
             TOGETHER WITH THEIR FAMILIES
           </p>
 
-          {/* Animated reveal of couple's names */}
+          {/* Animated reveal of couple's names (always single line from frame 0) */}
           <div style={{ marginBottom: '0.2rem', position: 'relative', zIndex: 2 }}>
-            <div className="name-reveal name-reveal-delay-1" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(2.8rem,8vw,5.2rem)', color: 'var(--burgundy)', lineHeight: 1.12 }}>
+            <div className="name-reveal name-reveal-delay-1" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(1.95rem,6.5vw,3.85rem)', color: 'var(--burgundy)', lineHeight: 1.15, whiteSpace: 'nowrap' }}>
               Muhammed Sinan
             </div>
-            <div className="name-reveal name-reveal-delay-2" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(2rem,5.5vw,3.8rem)', color: 'var(--gold)', lineHeight: 1 }}>
+            <div className="name-reveal name-reveal-delay-2" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(1.55rem,4.5vw,2.8rem)', color: 'var(--gold)', lineHeight: 1 }}>
               &amp;
             </div>
-            <div className="name-reveal name-reveal-delay-3" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(2.8rem,8vw,5.2rem)', color: 'var(--burgundy)', lineHeight: 1.12 }}>
+            <div className="name-reveal name-reveal-delay-3" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(1.95rem,6.5vw,3.85rem)', color: 'var(--burgundy)', lineHeight: 1.15, whiteSpace: 'nowrap' }}>
               Nasleena Nasrin
             </div>
           </div>

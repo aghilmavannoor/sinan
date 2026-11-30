@@ -136,8 +136,8 @@ button { font-family: inherit; cursor: pointer; }
   50%      { filter: drop-shadow(0 0 22px rgba(201,168,76,0.65)); opacity: 1; }
 }
 @keyframes nameReveal {
-  0%   { opacity: 0; transform: translateY(14px) scale(0.97); letter-spacing: 0.04em; }
-  100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0; }
+  0%   { opacity: 0; transform: translateY(14px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes constellationDraw {
   0%   { stroke-dashoffset: 520; opacity: 0.25; }
@@ -198,62 +198,46 @@ button { font-family: inherit; cursor: pointer; }
 .name-reveal-delay-3 { animation-delay: 0.44s; }
 
 /* =============================================
-   SYNCHRONIZED COUPLE & OPPOSITE-SIDE CARD REVEAL
+   SYNCHRONIZED SCROLL-DRIVEN COUPLE & CARD UNION
 ============================================= */
 .groom-figure {
-  opacity: 0.12;
-  transform: translateX(-46px);
-  transition: transform 1.25s cubic-bezier(0.22,1,0.36,1), opacity 0.9s ease;
+  opacity: calc(0.15 + var(--unite, 0) * 0.85);
+  transform: translateX(calc((1 - var(--unite, 0)) * -52px));
+  will-change: transform, opacity;
 }
 .bride-figure {
-  opacity: 0.12;
-  transform: translateX(46px);
-  transition: transform 1.25s cubic-bezier(0.22,1,0.36,1), opacity 0.9s ease;
+  opacity: calc(0.15 + var(--unite, 0) * 0.85);
+  transform: translateX(calc((1 - var(--unite, 0)) * 52px));
+  will-change: transform, opacity;
 }
 .groom-hand-arm {
   transform-box: fill-box;
   transform-origin: top left;
-  transform: rotate(22deg);
-  transition: transform 1.1s cubic-bezier(0.22,1,0.36,1) 0.35s;
+  transform: rotate(calc((1 - var(--unite, 0)) * 24deg));
+  will-change: transform;
 }
 .bride-hand-arm {
   transform-box: fill-box;
   transform-origin: top right;
-  transform: rotate(-22deg);
-  transition: transform 1.1s cubic-bezier(0.22,1,0.36,1) 0.35s;
+  transform: rotate(calc((1 - var(--unite, 0)) * -24deg));
+  will-change: transform;
 }
 .hands-clasp-glow {
   transform-box: fill-box;
   transform-origin: center;
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity 0.65s ease 0.85s, transform 0.65s cubic-bezier(0.22,1,0.36,1) 0.85s;
+  opacity: clamp(0, calc((var(--unite, 0) - 0.7) * 3.4), 1);
+  transform: scale(calc(0.4 + clamp(0, calc((var(--unite, 0) - 0.7) * 3.4), 1) * 0.6));
+  will-change: transform, opacity;
 }
 .couple-card-left {
-  opacity: 0;
-  transform: translateX(-68px);
-  transition: opacity 0.95s ease 0.15s, transform 1.25s cubic-bezier(0.22,1,0.36,1) 0.15s;
+  opacity: calc(0.08 + var(--unite, 0) * 0.92);
+  transform: translateX(calc((1 - var(--unite, 0)) * -68px));
+  will-change: transform, opacity;
 }
 .couple-card-right {
-  opacity: 0;
-  transform: translateX(68px);
-  transition: opacity 0.95s ease 0.15s, transform 1.25s cubic-bezier(0.22,1,0.36,1) 0.15s;
-}
-
-.couple-unite-trigger.visible .groom-figure,
-.couple-unite-trigger.visible .bride-figure,
-.couple-unite-trigger.visible .couple-card-left,
-.couple-unite-trigger.visible .couple-card-right {
-  opacity: 1;
-  transform: translateX(0);
-}
-.couple-unite-trigger.visible .groom-hand-arm,
-.couple-unite-trigger.visible .bride-hand-arm {
-  transform: rotate(0deg);
-}
-.couple-unite-trigger.visible .hands-clasp-glow {
-  opacity: 1;
-  transform: scale(1);
+  opacity: calc(0.08 + var(--unite, 0) * 0.92);
+  transform: translateX(calc((1 - var(--unite, 0)) * 68px));
+  will-change: transform, opacity;
 }
 
 /* =============================================

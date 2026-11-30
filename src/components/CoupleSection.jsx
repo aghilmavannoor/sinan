@@ -184,10 +184,11 @@ function PersonCard({ role, name, parentLabel, fatherName, motherName, side }) {
 
       <div style={{
         fontFamily: 'var(--font-script)',
-        fontSize: 'clamp(2rem,5vw,3.1rem)',
+        fontSize: 'clamp(1.85rem,5.5vw,2.85rem)',
         color: 'var(--burgundy)',
-        lineHeight: 1.12,
+        lineHeight: 1.15,
         marginBottom: '0.35rem',
+        whiteSpace: 'nowrap',
       }}>
         {name}
       </div>
@@ -253,19 +254,42 @@ export default function CoupleSection() {
   useEffect(() => {
     const el = uniteRef.current
     if (!el) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setUnited(true)
-        } else if (entry.boundingClientRect.top > window.innerHeight) {
-          // Reset only if scrolled back up above the Couple section so re-scrolling replays the union
-          setUnited(false)
-        }
-      },
-      { threshold: 0.12 }
-    )
-    io.observe(el)
-    return () => io.disconnect()
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) {
+      el.style.setProperty('--unite', '1')
+      setUnited(true)
+      return
+    }
+
+    let rafId = null
+    const updateProgress = () => {
+      rafId = null
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || 700
+      const start = vh * 0.94
+      const end = vh * 0.32
+      const raw = (start - rect.top) / (start - end)
+      const clamped = Math.min(1, Math.max(0, raw))
+      const eased = 1 - Math.pow(1 - clamped, 2)
+      el.style.setProperty('--unite', eased.toFixed(4))
+      setUnited(eased > 0.35)
+    }
+
+    const onScrollOrResize = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateProgress)
+      }
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', onScrollOrResize, { passive: true })
+    window.addEventListener('resize', onScrollOrResize, { passive: true })
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScrollOrResize)
+      window.removeEventListener('resize', onScrollOrResize)
+    }
   }, [])
 
   return (
