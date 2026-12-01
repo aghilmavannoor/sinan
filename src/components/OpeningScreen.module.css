@@ -88,116 +88,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.05rem;
+  gap: 1.5rem;
   width: 100%;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sceneOpening {
-  transform: translateY(32px);
-}
-
-/* Twin circular celestial portrait lockets above envelope */
-.introPortraitsRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 5vw, 32px);
-  margin-bottom: 0.1rem;
-  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.medallion {
-  position: relative;
-  width: clamp(74px, 18vw, 96px);
-  height: clamp(74px, 18vw, 96px);
-  padding: 5px;
-  border-radius: 50%;
-  background: linear-gradient(160deg, #FFFDF9 0%, #F4E9DC 100%);
-  border: 1.5px solid rgba(201, 168, 76, 0.65);
-  box-shadow:
-    0 10px 26px rgba(139, 58, 82, 0.16),
-    0 2px 12px rgba(201, 168, 76, 0.22);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.medallionOrbit {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px dashed rgba(201, 168, 76, 0.55);
-  pointer-events: none;
-  animation: orbitHaloSpin 18s linear infinite;
-}
-.medallionLeft {
-  animation: floatMedallionLeft 4.8s ease-in-out infinite;
-}
-.medallionRight {
-  animation: floatMedallionRight 4.8s ease-in-out infinite;
-}
-.medallionInner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(201, 168, 76, 0.42);
-  background: #F4EAE0;
-}
-.groomPortraitImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 48.5% 26%;
-  transform-origin: 48.5% 27%;
-  transform: scale(1.62);
-}
-.bridePortraitImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 53% 24%;
-  transform-origin: 53% 26%;
-  transform: scale(1.12);
-}
-.medallionHeart {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulseHeartMedallion 3s ease-in-out infinite;
-  transition: transform 0.45s ease;
-}
-
-.portraitsUniting .medallionLeft {
-  animation: none;
-  transform: translateX(16px) rotate(10deg) scale(1.07);
-}
-.portraitsUniting .medallionRight {
-  animation: none;
-  transform: translateX(-16px) rotate(-10deg) scale(1.07);
-}
-.portraitsUniting .medallionHeart {
-  animation: none;
-  transform: scale(1.4);
-  filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.8));
-}
-.portraitsFadeOut {
-  opacity: 0;
-  transform: translateY(-10px) scale(0.95);
-  pointer-events: none;
-}
-
-@keyframes orbitHaloSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes floatMedallionLeft {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50%      { transform: translateY(-6px) scale(1.02); }
-}
-@keyframes floatMedallionRight {
-  0%, 100% { transform: translateY(-5px) scale(1.02); }
-  50%      { transform: translateY(1px) scale(1); }
-}
-@keyframes pulseHeartMedallion {
-  0%, 100% { transform: scale(0.94); opacity: 0.78; }
-  50%      { transform: scale(1.12); opacity: 1; }
+  transform: translateY(48px);
 }
 
 .awaitText {
@@ -560,47 +456,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(0.42rem, 1.4vw, 0.72rem);
-}
-
-/* Tilted Polaroid keepsake prints inside revealed card */
-.cardTwinPortraits {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 0.55rem;
-}
-.cardTwinFrame {
-  width: clamp(58px, 14.5vw, 72px);
-  height: clamp(72px, 18vw, 88px);
-  padding: 4px 4px 10px;
-  border-radius: 4px;
-  background: linear-gradient(160deg, #FFFDF9 0%, #F4E9DC 100%);
-  border: 1.2px solid rgba(201, 168, 76, 0.55);
-  box-shadow: 0 8px 20px rgba(139, 58, 82, 0.16);
-}
-.cardTwinInner {
-  width: 100%;
-  height: 100%;
-  border-radius: 2px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 168, 76, 0.3);
-  background: #F4EAE0;
-}
-.cardTwinLeft {
-  animation: twinJoinLeft 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-}
-.cardTwinRight {
-  animation: twinJoinRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
-}
-@keyframes twinJoinLeft {
-  from { opacity: 0; transform: translateX(-24px) rotate(-14deg) scale(0.88); }
-  to   { opacity: 1; transform: translateX(0) rotate(-5deg) scale(1); }
-}
-@keyframes twinJoinRight {
-  from { opacity: 0; transform: translateX(24px) rotate(14deg) scale(0.88); }
-  to   { opacity: 1; transform: translateX(0) rotate(5deg) scale(1); }
+  gap: clamp(0.55rem, 1.8vw, 0.85rem);
 }
 
 /* Sequential Reveal Items */
@@ -761,13 +617,7 @@
   .envelopeStage,
   .tapPrompt,
   .revealedCard,
-  .seqItem,
-  .medallionOrbit,
-  .medallionLeft,
-  .medallionRight,
-  .medallionHeart,
-  .cardTwinLeft,
-  .cardTwinRight {
+  .seqItem {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

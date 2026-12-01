@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import styles from './OpeningScreen.module.css'
-import groomPhoto from '../assets/groom-photo.jpg'
-import bridePhoto from '../assets/bride-photo.jpg'
 
 function SakuraFlower({ cx, cy, r = 10, opacity = 0.9 }) {
   const petals = [0, 72, 144, 216, 288]
@@ -166,37 +164,6 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
       ======================================================== */}
       {stage !== 'revealed' && (
         <div className={`${styles.envelopeScene} ${stage === 'opening' ? styles.sceneOpening : ''}`}>
-          {/* Animated Groom & Bride Circular Celestial Lockets above the invitation envelope */}
-          <div
-            className={`${styles.introPortraitsRow} ${stage === 'unsealing' ? styles.portraitsUniting : ''} ${stage === 'opening' ? styles.portraitsFadeOut : ''}`}
-            aria-hidden="true"
-          >
-            <div className={`${styles.medallion} ${styles.medallionLeft}`}>
-              <div className={styles.medallionOrbit} />
-              <div className={styles.medallionInner}>
-                <img src={groomPhoto} alt="" className={styles.groomPortraitImg} />
-              </div>
-            </div>
-
-            <div className={styles.medallionHeart}>
-              <svg viewBox="0 0 28 26" fill="none" style={{ width: 22, height: 20 }}>
-                <path
-                  d="M14 24 C14 24 2 16 2 8.2 C2 4.5 4.8 2 8.2 2 C10.6 2 12.8 3.4 14 5.5 C15.2 3.4 17.4 2 19.8 2 C23.2 2 26 4.5 26 8.2 C26 16 14 24 14 24 Z"
-                  fill="#F2C4CE"
-                  stroke="#C9A84C"
-                  strokeWidth="1.2"
-                />
-              </svg>
-            </div>
-
-            <div className={`${styles.medallion} ${styles.medallionRight}`}>
-              <div className={styles.medallionOrbit} />
-              <div className={styles.medallionInner}>
-                <img src={bridePhoto} alt="" className={styles.bridePortraitImg} />
-              </div>
-            </div>
-          </div>
-
           <p className={`${styles.awaitText} ${stage !== 'closed' ? styles.textFadeOut : ''}`}>
             A Special Invitation Awaits You
           </p>
@@ -334,30 +301,10 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
                 <div className={styles.bismillahEn}>IN THE NAME OF ALLAH · THE MOST MERCIFUL</div>
               </div>
 
-              {/* 2. Together With Their Families + Uniting Twin Portraits */}
+              {/* 2. Together With Their Families */}
               <div className={`${styles.seqItem} ${styles.seq2}`}>
                 <div className={styles.ornament}>✦ &nbsp; ✦ &nbsp; ✦</div>
                 <p className={styles.together}>TOGETHER WITH THEIR FAMILIES</p>
-                <div className={styles.cardTwinPortraits}>
-                  <div className={`${styles.cardTwinFrame} ${styles.cardTwinLeft}`}>
-                    <div className={styles.cardTwinInner}>
-                      <img src={groomPhoto} alt="Muhammed Sinan" className={styles.groomPortraitImg} />
-                    </div>
-                  </div>
-                  <svg viewBox="0 0 24 22" fill="none" style={{ width: 16, height: 15, flexShrink: 0 }} aria-hidden="true">
-                    <path
-                      d="M12 20.5 C12 20.5 2 13.8 2 7.2 C2 4.1 4.4 2 7.2 2 C9.2 2 11 3.1 12 4.8 C13 3.1 14.8 2 16.8 2 C19.6 2 22 4.1 22 7.2 C22 13.8 12 20.5 12 20.5 Z"
-                      fill="#F2C4CE"
-                      stroke="#C9A84C"
-                      strokeWidth="1.2"
-                    />
-                  </svg>
-                  <div className={`${styles.cardTwinFrame} ${styles.cardTwinRight}`}>
-                    <div className={styles.cardTwinInner}>
-                      <img src={bridePhoto} alt="Nasleena Nasrin" className={styles.bridePortraitImg} />
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* 3. Couple Names */}
