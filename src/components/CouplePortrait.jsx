@@ -27,73 +27,75 @@ function PortraitBlossom({ style }) {
   )
 }
 
+function GoldPhotoCorner({ style }) {
+  return (
+    <svg
+      viewBox="0 0 22 22"
+      fill="none"
+      aria-hidden="true"
+      style={{ position: 'absolute', width: 18, height: 18, pointerEvents: 'none', zIndex: 4, ...style }}
+    >
+      <path d="M1 21 L1 1 L21 1" stroke="#C9A84C" strokeWidth="1.6" />
+      <path d="M1 1 L11 1 L1 11 Z" fill="rgba(201,168,76,0.28)" />
+    </svg>
+  )
+}
+
 export default function CouplePortrait() {
   return (
     <div
       className="photo-frame-reveal"
       style={{
         margin: '0 auto 2.3rem',
-        width: 'min(82vw, 300px)',
+        width: 'min(82vw, 308px)',
+        perspective: '950px',
         position: 'relative',
       }}
     >
-      {/* Soft champagne-pink aura behind frame */}
+      {/* Soft champagne-pink aura behind keepsake card */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: '-14px',
-          borderRadius: '185px 185px 24px 24px',
-          background: 'radial-gradient(circle at 50% 40%, rgba(242,196,206,0.34) 0%, rgba(201,168,76,0.12) 52%, transparent 74%)',
+          borderRadius: 20,
+          background: 'radial-gradient(circle at 50% 45%, rgba(242,196,206,0.34) 0%, rgba(201,168,76,0.12) 55%, transparent 76%)',
           filter: 'blur(12px)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
       />
 
-      {/* Arch Mat Frame */}
+      {/* 3D Floating Heirloom Keepsake Photo Card */}
       <div
+        className="couple-keepsake-card"
         style={{
           position: 'relative',
           zIndex: 1,
-          padding: '10px 10px 14px',
+          padding: '12px 12px 16px',
           background: 'linear-gradient(165deg, #FFFDF9 0%, #F7EFE4 100%)',
           border: '1.5px solid rgba(201, 168, 76, 0.56)',
-          borderRadius: '165px 165px 14px 14px',
-          boxShadow: '0 18px 46px rgba(139, 58, 82, 0.14), 0 4px 16px rgba(201, 168, 76, 0.18)',
+          borderRadius: 6,
+          boxShadow: '0 20px 46px rgba(139, 58, 82, 0.14), 0 4px 16px rgba(201, 168, 76, 0.18)',
         }}
       >
-        {/* Crowning Crescent Moon at Arch Peak */}
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '-16px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 30,
-            height: 30,
-            zIndex: 5,
-            pointerEvents: 'none',
-            animation: 'moonAuraPulse 4.5s ease-in-out infinite',
-          }}
-        >
-          <path d="M18 4 Q27 9 29 18 Q27 27 18 32 Q24 27 24 18 Q24 9 18 4 Z" fill="#C9A84C" />
-        </svg>
+        {/* 4 Vintage Gold Album Corner Mounts */}
+        <GoldPhotoCorner style={{ top: 7, left: 7 }} />
+        <GoldPhotoCorner style={{ top: 7, right: 7, transform: 'scaleX(-1)' }} />
+        <GoldPhotoCorner style={{ bottom: 54, left: 7, transform: 'scaleY(-1)' }} />
+        <GoldPhotoCorner style={{ bottom: 54, right: 7, transform: 'scale(-1)' }} />
 
         {/* Diagonal delicate sakura accents */}
-        <PortraitBlossom style={{ top: '28px', left: '-10px' }} />
-        <PortraitBlossom style={{ bottom: '38px', right: '-10px' }} />
+        <PortraitBlossom style={{ top: '-12px', right: '-10px' }} />
+        <PortraitBlossom style={{ bottom: '42px', left: '-12px' }} />
 
-        {/* Inner gold-trimmed arch photo window */}
+        {/* Inner rectangular keepsake photo window */}
         <div
           style={{
             position: 'relative',
-            borderRadius: '154px 154px 10px 10px',
+            borderRadius: 4,
             overflow: 'hidden',
-            border: '1px solid rgba(201, 168, 76, 0.45)',
+            border: '1px solid rgba(201, 168, 76, 0.42)',
             aspectRatio: '3 / 4',
             background: '#F4EAE0',
           }}
@@ -112,7 +114,7 @@ export default function CouplePortrait() {
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(to top, rgba(46,26,34,0.26) 0%, transparent 32%, transparent 82%, rgba(250,247,242,0.14) 100%)',
+                'linear-gradient(to top, rgba(46,26,34,0.24) 0%, transparent 32%, transparent 82%, rgba(250,247,242,0.12) 100%)',
               pointerEvents: 'none',
             }}
           />

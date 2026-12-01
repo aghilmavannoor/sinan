@@ -166,12 +166,13 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
       ======================================================== */}
       {stage !== 'revealed' && (
         <div className={`${styles.envelopeScene} ${stage === 'opening' ? styles.sceneOpening : ''}`}>
-          {/* Animated Groom & Bride Portraits above the invitation envelope */}
+          {/* Animated Groom & Bride Circular Celestial Lockets above the invitation envelope */}
           <div
             className={`${styles.introPortraitsRow} ${stage === 'unsealing' ? styles.portraitsUniting : ''} ${stage === 'opening' ? styles.portraitsFadeOut : ''}`}
             aria-hidden="true"
           >
             <div className={`${styles.medallion} ${styles.medallionLeft}`}>
+              <div className={styles.medallionOrbit} />
               <div className={styles.medallionInner}>
                 <img src={groomPhoto} alt="" className={styles.groomPortraitImg} />
               </div>
@@ -189,6 +190,7 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
             </div>
 
             <div className={`${styles.medallion} ${styles.medallionRight}`}>
+              <div className={styles.medallionOrbit} />
               <div className={styles.medallionInner}>
                 <img src={bridePhoto} alt="" className={styles.bridePortraitImg} />
               </div>
@@ -338,7 +340,7 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
                 <p className={styles.together}>TOGETHER WITH THEIR FAMILIES</p>
                 <div className={styles.cardTwinPortraits}>
                   <div className={`${styles.cardTwinFrame} ${styles.cardTwinLeft}`}>
-                    <div className={styles.medallionInner}>
+                    <div className={styles.cardTwinInner}>
                       <img src={groomPhoto} alt="Muhammed Sinan" className={styles.groomPortraitImg} />
                     </div>
                   </div>
@@ -351,7 +353,7 @@ export default function OpeningScreen({ onOpen, onTriggerBurst, isExiting }) {
                     />
                   </svg>
                   <div className={`${styles.cardTwinFrame} ${styles.cardTwinRight}`}>
-                    <div className={styles.medallionInner}>
+                    <div className={styles.cardTwinInner}>
                       <img src={bridePhoto} alt="Nasleena Nasrin" className={styles.bridePortraitImg} />
                     </div>
                   </div>
