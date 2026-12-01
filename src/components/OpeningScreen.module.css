@@ -88,12 +88,103 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.05rem;
   width: 100%;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sceneOpening {
-  transform: translateY(48px);
+  transform: translateY(32px);
+}
+
+/* Twin floating portrait medallions above envelope */
+.introPortraitsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 5vw, 32px);
+  margin-bottom: 0.1rem;
+  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.medallion {
+  width: clamp(68px, 16vw, 88px);
+  height: clamp(84px, 20vw, 108px);
+  padding: 4px;
+  border-radius: 50px 50px 10px 10px;
+  background: linear-gradient(160deg, #FFFDF9 0%, #F4E9DC 100%);
+  border: 1.5px solid rgba(201, 168, 76, 0.62);
+  box-shadow:
+    0 10px 26px rgba(139, 58, 82, 0.16),
+    0 2px 10px rgba(201, 168, 76, 0.18);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.medallionLeft {
+  animation: floatMedallionLeft 4.8s ease-in-out infinite;
+}
+.medallionRight {
+  animation: floatMedallionRight 4.8s ease-in-out infinite;
+}
+.medallionInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 46px 46px 7px 7px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.36);
+  background: #F4EAE0;
+}
+.groomPortraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48.5% 26%;
+  transform-origin: 48.5% 27%;
+  transform: scale(1.62);
+}
+.bridePortraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 24%;
+  transform-origin: 53% 26%;
+  transform: scale(1.12);
+}
+.medallionHeart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseHeartMedallion 3s ease-in-out infinite;
+  transition: transform 0.45s ease;
+}
+
+.portraitsUniting .medallionLeft {
+  animation: none;
+  transform: translateX(12px) scale(1.06);
+}
+.portraitsUniting .medallionRight {
+  animation: none;
+  transform: translateX(-12px) scale(1.06);
+}
+.portraitsUniting .medallionHeart {
+  animation: none;
+  transform: scale(1.35);
+  filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.75));
+}
+.portraitsFadeOut {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+}
+
+@keyframes floatMedallionLeft {
+  0%, 100% { transform: translateY(0) rotate(-1.8deg); }
+  50%      { transform: translateY(-6px) rotate(0.5deg); }
+}
+@keyframes floatMedallionRight {
+  0%, 100% { transform: translateY(-5px) rotate(1.8deg); }
+  50%      { transform: translateY(1px) rotate(-0.5deg); }
+}
+@keyframes pulseHeartMedallion {
+  0%, 100% { transform: scale(0.94); opacity: 0.78; }
+  50%      { transform: scale(1.12); opacity: 1; }
 }
 
 .awaitText {
@@ -456,7 +547,39 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: clamp(0.55rem, 1.8vw, 0.85rem);
+  gap: clamp(0.42rem, 1.4vw, 0.72rem);
+}
+
+/* Twin portraits inside revealed card */
+.cardTwinPortraits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0.55rem;
+}
+.cardTwinFrame {
+  width: clamp(56px, 14vw, 70px);
+  height: clamp(68px, 17vw, 86px);
+  padding: 3px;
+  border-radius: 42px 42px 8px 8px;
+  background: linear-gradient(160deg, #FFFDF9 0%, #F4E9DC 100%);
+  border: 1.2px solid rgba(201, 168, 76, 0.55);
+  box-shadow: 0 6px 18px rgba(139, 58, 82, 0.14);
+}
+.cardTwinLeft {
+  animation: twinJoinLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+.cardTwinRight {
+  animation: twinJoinRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+@keyframes twinJoinLeft {
+  from { opacity: 0; transform: translateX(-20px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes twinJoinRight {
+  from { opacity: 0; transform: translateX(20px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 /* Sequential Reveal Items */
@@ -617,7 +740,12 @@
   .envelopeStage,
   .tapPrompt,
   .revealedCard,
-  .seqItem {
+  .seqItem,
+  .medallionLeft,
+  .medallionRight,
+  .medallionHeart,
+  .cardTwinLeft,
+  .cardTwinRight {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
