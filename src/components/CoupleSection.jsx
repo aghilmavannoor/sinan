@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import MoonDivider from './MoonDivider'
+import CouplePortrait from './CouplePortrait'
 
 function CoupleIllustration() {
   return (
@@ -304,6 +305,8 @@ export default function CoupleSection() {
         <div className="fade-in-up delay-1" style={{ fontFamily: 'Amiri,serif', fontSize: 'clamp(1.1rem,2.5vw,1.5rem)', color: 'var(--gold)', marginBottom: '1.8rem', opacity: 0.8 }}>
           ❝ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ❞
         </div>
+
+        <CouplePortrait />
 
         {/* Synchronized Scroll Trigger: Groom & Bride glide from opposite sides to hold hands, while Groom & Bride cards slide in from their respective sides */}
         <div ref={uniteRef} className={`couple-unite-trigger ${united ? 'visible' : ''}`}>
